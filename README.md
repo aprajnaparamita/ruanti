@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://friedcake.online/play"><strong>Play now</strong></a> ·
+  <a href="https://friedcake.online"><strong>Play now</strong></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="deploy/README.md">Deployment</a> ·
@@ -23,9 +23,10 @@
 
 > [!NOTE]
 > **Try it on Fried Cake SMP.** Ruanti runs live at
-> **[friedcake.online/play](https://friedcake.online/play)**, where you can join the Fried Cake SMP
-> server from your browser, with nothing to install. The first visit downloads the game's files and can take
-> several minutes on a slow connection.
+> **[friedcake.online](https://friedcake.online)**, where you can join the Fried Cake SMP server from your
+> browser, with nothing to install. Its world has 208 bases from the history of 2b2t, imported with
+> [museum-import-kit](https://github.com/aprajnaparamita/museum-import-kit). The first visit downloads
+> the game's files and can take several minutes on a slow connection.
 
 > [!IMPORTANT]
 > **AI disclosure.** Ruanti was built by Claude Opus 5.6 (XHigh), an AI model by Anthropic, under
