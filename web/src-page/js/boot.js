@@ -2,6 +2,7 @@
 // Everything it fetches sits next to this file, so the folder can be renamed for caching.
 
 import { chooseLanguage } from './language.js';
+import { touchControls } from './touch.js';
 
 const element = (id) => document.getElementById(id);
 const boot = element('boot');
@@ -21,6 +22,8 @@ let failed = false;
 // The player has pressed Play, so the loading of the client is what they wait for.
 let waiting = false;
 let loaded = 0;
+// The controls for fingers, once the client is there.
+let touch;
 
 // `stuck`: nothing goes on, though it may yet. The player decides how long to wait.
 function status(message, fraction, stuck = false) {
@@ -38,6 +41,7 @@ function status(message, fraction, stuck = false) {
 function fail(message, again) {
   if (failed) return;
   failed = true;
+  touch?.stop();
   boot.classList.remove('done');
   boot.classList.add('failed');
   form.hidden = true;
@@ -73,18 +77,19 @@ function counted(response, total) {
 
 async function loadClient() {
   const sizes = await import('./sizes.js').then((module) => module.sizes, () => ({}));
-  const { default: init, start } = await import('./ruanti.js');
+  const game = await import('./ruanti.js');
   const response = await fetch(new URL('./ruanti_bg.wasm', import.meta.url));
-  await init({ module_or_path: counted(response, sizes.page) });
-  return start;
+  await game.default({ module_or_path: counted(response, sizes.page) });
+  return game;
 }
 
 async function play(client, who) {
   waiting = true;
   form.hidden = true;
   status('Loading the game');
-  const start = await client;
+  const game = await client;
   status('Starting');
+  touch = touchControls(game, element('stage'), canvas);
   const options = {
     ...who,
     base: new URL('./', import.meta.url).href,
@@ -94,12 +99,16 @@ async function play(client, who) {
       if (failed) return;
       boot.classList.add('done');
       canvas.focus();
+      touch.start();
     },
+    onOpen: touch.onOpen,
+    onHotbar: touch.onHotbar,
+    onAim: touch.onAim,
     onError: (message) => fail(message, 'Try again'),
     // Whoever leaves by themselves may want to come back.
     onEnded: (message, help) => fail(message, message ? AGAIN[help] : 'Join again'),
   };
-  start(options);
+  game.start(options);
   // The client has a copy, which it overwrites once the player is in.
   who.password = options.password = '';
 }

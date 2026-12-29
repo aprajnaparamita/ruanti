@@ -139,3 +139,148 @@ html, body {
 #boot.failed #boot-text {
   color: #ffb1ab;
 }
+
+/* Controls for fingers, over the picture. `--hotbar` is how much room the hotbar and what is above
+   it take at the bottom, `--beside` how much is free next to it. */
+#touch {
+  --button: clamp(54px, 15vmin, 88px);
+  --pad: clamp(112px, 31vmin, 190px);
+  --gap: clamp(8px, 2vmin, 16px);
+  --low: var(--gap);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font-size: clamp(13px, 2.6vmin, 18px);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#touch[hidden], #touch [hidden] {
+  display: none !important;
+}
+
+/* The controls do not fit next to the hotbar, so they stand above it. */
+#touch.narrow {
+  --low: calc(var(--hotbar, 110px) + var(--gap));
+}
+
+#touch button {
+  margin: 0;
+  padding: 0;
+  border: 2px solid #ffffff59;
+  background: #10141a80;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touch button.held, #touch button:active {
+  background: #ffffff66;
+}
+
+#touch .pad {
+  position: absolute;
+  left: calc(var(--gap) * 1.5);
+  bottom: var(--low);
+  width: var(--pad);
+  height: var(--pad);
+  box-sizing: border-box;
+  border: 2px solid #ffffff59;
+  border-radius: 50%;
+  background: radial-gradient(#10141a26 40%, #10141a80);
+}
+
+#touch .pad.runs {
+  border-color: #ffd45c;
+}
+
+#touch .knob {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #ffffff80;
+}
+
+#touch .actions {
+  position: absolute;
+  right: calc(var(--gap) * 1.5);
+  bottom: var(--low);
+  display: grid;
+  grid-template-columns: repeat(2, var(--button));
+  gap: var(--gap);
+}
+
+#touch .round {
+  width: var(--button);
+  height: var(--button);
+  border-radius: 50%;
+}
+
+#touch .round svg {
+  display: block;
+  width: 56%;
+  margin: auto;
+  fill: #fff;
+  stroke: #000;
+  stroke-opacity: .35;
+  stroke-linejoin: round;
+}
+
+#touch .round small {
+  display: block;
+  font-size: .7em;
+}
+
+#touch .action, #touch .place {
+  background: #7a2a1c99;
+}
+
+#touch .bar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+#touch .bar button, #touch .more button, #touch .close {
+  min-width: 56px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+
+#touch .more {
+  position: absolute;
+  top: 54px;
+  right: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, auto));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #10141acc;
+  pointer-events: auto;
+}
+
+#touch .close {
+  display: none;
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: #10141acc;
+}
+
+#touch.open .close {
+  display: block;
+}
+
+#touch.open :is(.pad, .actions, .bar, .more) {
+  display: none;
+}

@@ -21,6 +21,10 @@
   <a href="#contributing">Contributing</a>
 </p>
 
+<p align="center">
+  ⭐ <strong>Like Ruanti? Please <a href="https://github.com/aprajnaparamita/ruanti">star the repo</a>.</strong> It helps other people find it.
+</p>
+
 > [!NOTE]
 > **Try it on Fried Cake SMP.** Ruanti runs live at
 > **[friedcake.online](https://friedcake.online)**, where you can join the Fried Cake SMP server from your
@@ -73,7 +77,7 @@ Ruanti is not affiliated with or endorsed by the Luanti project.
 
 ### Known limitations
 
-- Phones and touch controls are not supported.
+- Touch controls for phones and tablets are new, and mostly tested at simulated screen sizes.
 - Client-side Lua mods are not supported.
 - Emoji are sent correctly but shown as blanks.
 - A first join over a slow or distant connection can take several minutes.

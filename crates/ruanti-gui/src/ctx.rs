@@ -40,6 +40,9 @@ pub struct GuiSettings {
     pub smooth_scrolling: bool,
     pub tooltip_show_delay: u64,
     pub tooltip_append_itemname: bool,
+    /// Fingers instead of a mouse. They hide what is under them and have no shift key: names stand
+    /// above the finger, also of what it holds, and a double tap does what shift-clicking does.
+    pub touch: bool,
     /// `formspec_fullscreen_bg_color` and `formspec_fullscreen_bg_opacity` in one.
     pub fullscreen_background: Color,
 }
@@ -52,6 +55,7 @@ impl Default for GuiSettings {
             smooth_scrolling: true,
             tooltip_show_delay: 400,
             tooltip_append_itemname: false,
+            touch: false,
             fullscreen_background: Color::argb(140, 0, 0, 0),
         }
     }

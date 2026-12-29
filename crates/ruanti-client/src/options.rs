@@ -23,6 +23,8 @@ pub struct Options {
     /// Percent, for the hotbar and what else the server puts on the screen.
     pub hud_scale: i32,
     pub view_bobbing: bool,
+    /// Where the player is, at the top of the screen.
+    pub coordinates: bool,
 }
 
 impl Default for Options {
@@ -37,6 +39,7 @@ impl Default for Options {
             gui_scale: 100,
             hud_scale: 100,
             view_bobbing: true,
+            coordinates: false,
         }
     }
 }
@@ -96,10 +99,11 @@ const NUMBERS: [Number; 6] = [
 /// The same for those that are on or off.
 type Switch = (&'static str, &'static str, fn(&mut Options) -> &mut bool);
 
-const SWITCHES: [Switch; 3] = [
+const SWITCHES: [Switch; 4] = [
     ("muted", "Sound off", |o| &mut o.muted),
     ("invert_mouse", "Invert the mouse", |o| &mut o.invert_mouse),
     ("view_bobbing", "Sway while walking", |o| &mut o.view_bobbing),
+    ("coordinates", "Show coordinates", |o| &mut o.coordinates),
 ];
 
 impl Options {

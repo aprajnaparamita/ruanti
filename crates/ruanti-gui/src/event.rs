@@ -169,13 +169,14 @@ pub struct ClickCounter {
 impl ClickCounter {
     /// Clicks further apart in time are separate.
     const MAX_MS: u64 = 500;
-    const MAX_DISTANCE: i32 = 3;
+    pub const MAX_DISTANCE: i32 = 3;
 
-    pub fn press(&mut self, now: u64, pos: IVec2, button: MouseButton) -> u8 {
+    /// Presses up to `distance` from the last one count as in the same place.
+    pub fn press(&mut self, now: u64, pos: IVec2, button: MouseButton, distance: i32) -> u8 {
         let again = self.last.is_some_and(|(t, p, b)| {
             now.saturating_sub(t) < Self::MAX_MS
                 && b == button
-                && (p.saturating_sub(pos)).abs().max_element() <= Self::MAX_DISTANCE
+                && (p.saturating_sub(pos)).abs().max_element() <= distance
         });
         self.count = if again { self.count % 3 + 1 } else { 1 };
         self.last = Some((now, pos, button));

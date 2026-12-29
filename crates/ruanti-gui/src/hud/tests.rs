@@ -437,3 +437,17 @@ fn name_tags_shrink_with_distance() {
     assert!(list.iter().any(|c| matches!(c, DrawCmd::Fill { rect: r, colors }
         if *r == rect(x - 2, y, extent.x + 4, extent.y) && colors[0] == Color::argb(50, 50, 50, 50))));
 }
+
+#[test]
+fn coordinates() {
+    let s = Setup::new(800, 600);
+    // Standing on the node at height 10, half a node to the west of the middle.
+    let at = Vec3::new(-0.4, 10.5, 200.0) * ruanti_types::BS;
+    let list = s.draw(&mut Hud::default(), &HudState { coordinates: true, player_pos: at, camera_yaw: 90.0, ..state() });
+    let texts: Vec<_> = list.iter().filter_map(|c| match c {
+        // The other one is its shadow.
+        DrawCmd::Text { text, color, .. } if color.a() == 255 => Some(text.as_str()),
+        _ => None,
+    }).collect();
+    assert_eq!(texts.join(" "), "X 0  Y 11  Z 200  West -X");
+}

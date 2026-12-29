@@ -2,6 +2,7 @@
 //! resource. It says which key and which button, not what they mean: turning that into the
 //! game's device-independent input is the game's side.
 use super::page::{Page, PageEvent, What};
+use super::touch::{self, Touched};
 use super::typing::Typed;
 use bevy::input::ButtonState;
 use bevy::input::keyboard::{Key, KeyboardFocusLost, KeyboardInput, NativeKey};
@@ -88,6 +89,13 @@ pub struct InputState {
     pub focused: bool,
     /// The picture lost the keyboard in this frame. All keys and buttons count as released.
     pub focus_lost: bool,
+    /// The page shows its controls for fingers, and nobody waits for a mouse.
+    pub has_touch_controls: bool,
+    /// Where the stick of these is, how far the view was turned (CSS pixels), and which slot of the
+    /// hotbar was chosen.
+    pub stick: Vec2,
+    pub touch_turn: Vec2,
+    pub touch_slot: Option<u16>,
     pub touches: Vec<Touch>,
     pub touch_events: Vec<TouchEvent>,
     /// Movements and buttons of the mouse, typed and pasted text, in the order they happened. The
@@ -259,6 +267,28 @@ fn collect(
         state.keys.clear();
         state.buttons.clear();
         state.touches.clear();
+    }
+
+    let Touched { on, stick, turn, keys, buttons, slot } = touch::take();
+    state.has_touch_controls = on;
+    state.stick = stick;
+    state.touch_turn = turn;
+    state.touch_slot = slot;
+    for (code, key, pressed) in keys {
+        if pressed {
+            state.keys.insert(code);
+        } else {
+            state.keys.remove(&code);
+        }
+        state.key_events.push(KeyEvent { code, key, pressed, repeat: false, text: None });
+    }
+    for (button, pressed) in buttons {
+        if pressed {
+            state.buttons.insert(button);
+        } else {
+            state.buttons.remove(&button);
+        }
+        state.button_events.push((button, pressed));
     }
 }
 

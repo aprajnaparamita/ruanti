@@ -13,6 +13,7 @@ use super::gameview::GameView;
 use super::hud::{HudLayer, Media};
 use super::input::InputState;
 use super::page::{Page, Stats};
+use super::touch;
 use super::view::{MapView, Workers};
 use crate::gpu::Gpu;
 use crate::web::net_link::{
@@ -20,13 +21,14 @@ use crate::web::net_link::{
 };
 pub use crate::web::net_link::Target;
 use bevy::prelude::*;
-use controls::Controls;
+use controls::{Aim, Controls, Look};
 use core::{Core, clock};
 use glam::I16Vec3;
 use prepare::Preparation;
 use ruanti_gui::font::FontSettings;
-use ruanti_game::{Display, GameEvent, MediaKind, Phase, Settings};
+use ruanti_game::{Display, Game, GameEvent, MediaKind, Phase, Settings};
 use ruanti_sim::map::MeshJob;
+use ruanti_types::{ItemType, PointedThing};
 use ruanti_worker::net::wipe;
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -92,6 +94,7 @@ fn display(input: &InputState) -> Display {
     Display {
         size: input.size.max(UVec2::ONE),
         density: input.scale_factor.max(0.5),
+        touch: input.has_touch_controls,
         ..Default::default()
     }
 }
@@ -200,11 +203,13 @@ fn run(
     }
     let mut core = shared.borrow_mut();
     let core = &mut *core;
-    let display = Display {
-        gui_scaling: session.ui.options.gui_scale as f32 / 100.0,
-        hud_scaling: session.ui.options.hud_scale as f32 / 100.0,
-        ..display(&input)
+    let mut display = display(&input);
+    let (menus, hud) = match input.has_touch_controls {
+        true => touch::fit(display.size.as_vec2() / display.density),
+        false => (1.0, 1.0),
     };
+    display.gui_scaling = session.ui.options.gui_scale as f32 / 100.0 * menus;
+    display.hud_scaling = session.ui.options.hud_scale as f32 / 100.0 * hud;
     core.is_active = input.focused;
     let Screen { view, game_view, media, layer, workers, gpu } = &mut screen;
 
@@ -219,10 +224,18 @@ fn run(
         wishes = session.ui.input(&input, &mut around);
         let ui = &session.ui;
         if !ui.has_keyboard() {
-            let degrees = ui.mouse_sensitivity() * around.game.sensitivity();
-            player = Some(session.controls.read(&input, ui.world_keys(), degrees, ui.options.invert_mouse));
+            let look = Look {
+                degrees: ui.mouse_sensitivity(),
+                zoom: around.game.sensitivity(),
+                invert: ui.options.invert_mouse,
+            };
+            let (aim, labels) = aim(around.game);
+            page.set_aim(labels);
+            let keys = ui.world_keys();
+            player = Some(session.controls.read(&input, keys, look, aim, clock()));
         }
         page.want_pointer(!ui.has_keyboard());
+        page.set_open(ui.open());
     }
     // Lets go of the buttons, so only if nobody has just read them.
     let player = player.unwrap_or_else(|| session.controls.release());
@@ -264,8 +277,13 @@ fn run(
     };
     if !session.is_set_up {
         session.is_set_up = true;
+        if input.has_touch_controls {
+            session.ui.suit_small_devices();
+        }
         session.ui.apply_options(game, sound);
     }
+    // Walking up a step needs a thumb that is busy already.
+    game.settings.movement.autojump = input.has_touch_controls;
 
     for mut event in events.drain(..) {
         match &mut event {
@@ -360,7 +378,7 @@ fn run(
         layer.fonts.set_settings(settings);
     }
     let mut around = Around { game, media, fonts: &layer.fonts, sound, page: &page };
-    let needs_click = is_playing && !input.pointer_locked;
+    let needs_click = is_playing && !input.pointer_locked && !input.has_touch_controls;
     let notice = match &silence {
         Some(silence) => Some(silence.as_str()),
         // The browser waits for a click before it hands out the pointer.
@@ -368,6 +386,8 @@ fn run(
     };
     let list = session.ui.draw(&mut around, dtime, notice, &mut wishes);
     layer.list = list;
+    let (min, max) = touch::set_slots(&session.ui.hotbar_places(), display.density);
+    page.set_hotbar([min.x, min.y, max.x, max.y]);
     for wish in wishes {
         match (wish, &*link) {
             // The end of the session arrives as an event.
@@ -394,6 +414,34 @@ fn run(
         }
     }
     report(&mut stats, core, session, view, now - started);
+}
+
+/// What the player points at, and what the page should write on its two buttons for that: `use`,
+/// `hit` or `dig` on the first, `use`, `item` or `place` on the second.
+fn aim(game: &Game) -> (Aim, [&'static str; 2]) {
+    let aim = match game.pointed {
+        PointedThing::Node { under, .. } if !game.player.control.sneak => {
+            let is_usable = game.nodes.get(game.map.node(under).content).rightclickable
+                || game.map.meta(under).is_some_and(|m| m.fields.contains_key("formspec"));
+            if is_usable { Aim::Usable } else { Aim::Other }
+        }
+        PointedThing::Object { .. } => Aim::Object,
+        _ => Aim::Other,
+    };
+    let (item, _) = game.inventory.wielded();
+    let is_block = item.is_empty()
+        || game.items.items.get(&item.name).is_none_or(|def| def.kind == ItemType::Node);
+    let first = match aim {
+        Aim::Usable => "use",
+        Aim::Object => "hit",
+        Aim::Other => "dig",
+    };
+    let second = match aim {
+        Aim::Object => "use",
+        _ if is_block => "place",
+        _ => "item",
+    };
+    (aim, [first, second])
 }
 
 /// Says on the loading screen what is being done, or that the server has fallen silent.

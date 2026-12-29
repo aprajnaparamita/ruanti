@@ -97,7 +97,10 @@ impl FormMenu {
             InputEvent::MouseDown { pos, button, shift, .. } => {
                 self.shift = *shift;
                 self.buttons |= button_bit(*button);
-                let clicks = self.clicks.press(v.now, *pos, *button);
+                // A finger does not hit the same place twice.
+                let distance = if v.settings.touch { 24.0 * v.settings.density } else { 0.0 };
+                let distance = (distance as i32).max(crate::event::ClickCounter::MAX_DISTANCE);
+                let clicks = self.clicks.press(v.now, *pos, *button, distance);
                 self.mouse(v, Mouse::Down { pos: *pos, button: *button, clicks }, &mut out);
             }
             InputEvent::MouseUp { pos, button, shift, .. } => {

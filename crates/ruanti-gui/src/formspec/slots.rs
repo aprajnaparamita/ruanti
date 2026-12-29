@@ -459,6 +459,16 @@ impl Hand {
                     self.dragging = true;
                 }
             }
+            // The first tap has taken the items up. They go on from where they still are.
+            (SlotEvent::DoubleClick, Some(_)) if v.settings.touch && identical && self.spread.is_some() => {
+                self.spread = None;
+                self.preview.clear();
+                self.swap = ItemStack::default();
+                self.deselect();
+                shift_amount = here.count;
+            }
+            // Fingers are quick, and this would surprise them.
+            (SlotEvent::DoubleClick, _) if v.settings.touch => {}
             // Only when putting something down, which starts as a spread.
             (SlotEvent::DoubleClick, Some(s)) if self.spread.is_some() => {
                 let stack = match (&self.selected, identical || empty) {

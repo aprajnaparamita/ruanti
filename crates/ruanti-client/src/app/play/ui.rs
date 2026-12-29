@@ -4,6 +4,7 @@ use super::controls::{COMMANDS, Command, command};
 use super::sound::Sound;
 use crate::app::input::{InputState, MenuEvent, MenuInput};
 use crate::app::page::Page;
+use crate::app::touch;
 use crate::app::typing::{Field, Typed};
 use crate::media::Media;
 use crate::options::{self, Options};
@@ -19,6 +20,7 @@ use ruanti_gui::ctx::{Fields, GuiAction, GuiContext, GuiSettings, View};
 use ruanti_gui::event::{Binding, InputEvent, Key, KeyEvent, MouseButton};
 use ruanti_gui::font::Fonts;
 use ruanti_gui::formspec::{Cursor, FormMenu, FormSource};
+use ruanti_gui::geom::IRect;
 use ruanti_gui::hud::{ClipPoint, DebugInfo, Hud, HudState, Nametag};
 use ruanti_gui::paint::TextureSizes;
 use ruanti_gui::text::{EnrichedString, Translations};
@@ -35,6 +37,8 @@ use std::collections::HashMap;
 const STORED: &str = "ruanti-settings";
 /// Part of the screen that the chat history takes (`console_height`).
 const CONSOLE_HEIGHT: f32 = 0.6;
+/// The viewing range on phones and tablets until the player sets one.
+const SMALL_RANGE: i32 = 120;
 /// Nodes by which a key press changes the viewing range.
 const RANGE_STEP: f32 = 10.0;
 
@@ -145,6 +149,8 @@ pub struct Ui {
     cursor: IVec2,
     /// Whether the settings still have to be kept.
     unsaved: bool,
+    /// The browser had settings of an earlier visit.
+    had_settings: bool,
     /// Frames per second, smoothed.
     fps: f32,
 }
@@ -158,6 +164,7 @@ impl Default for Ui {
     fn default() -> Self {
         let kept = storage().and_then(|s| s.get_item(STORED).ok().flatten());
         Ui {
+            had_settings: kept.is_some(),
             options: Options::from_text(&kept.unwrap_or_default()),
             hud: Hud::default(),
             chat: Chat::new(),
@@ -380,6 +387,19 @@ impl Ui {
         self.hud.visible()
     }
 
+    /// Where the slots of the hotbar were last drawn, in physical pixels.
+    pub fn hotbar_places(&self) -> Vec<(u16, IRect)> {
+        if self.has_keyboard() { Vec::new() } else { self.hud.hotbar_places() }
+    }
+
+    /// Phones and tablets have less memory and power than a computer. Whoever has chosen a range
+    /// keeps it.
+    pub fn suit_small_devices(&mut self) {
+        if !self.had_settings {
+            self.options.viewing_range = SMALL_RANGE;
+        }
+    }
+
     pub fn add_translation(&mut self, name: &str, data: &[u8]) {
         self.translations.load(name, data);
     }
@@ -392,7 +412,6 @@ impl Ui {
         game.settings.viewing_range = o.viewing_range as f32;
         game.settings.fov = o.fov as f32;
         game.settings.view_bobbing = if o.view_bobbing { 1.0 } else { 0.0 };
-        self.hud.settings.scaling = o.hud_scale as f32 / 100.0;
     }
 
     /// Keeps the settings in the browser, unless it does not want to.
@@ -409,6 +428,12 @@ impl Ui {
         self.screen = display.size;
         self.settings.density = display.density;
         self.settings.scaling = display.gui_scaling;
+        self.settings.touch = display.touch;
+        self.hud.settings.scaling = display.hud_scaling;
+        let bar = if display.touch { touch::TOP_BAR * display.density } else { 0.0 };
+        self.hud.settings.top_margin = bar as i32;
+        // The keyboard on the screen takes half of the window.
+        self.console.settings.prompt_height = if display.touch { 0.5 } else { 0.2 };
         if dtime > 0.0 {
             self.fps += (1.0 / dtime - self.fps) * 0.05;
         }
@@ -588,6 +613,10 @@ impl Ui {
                 self.apply_options(around.game, around.sound);
                 self.save();
                 self.show_status(if self.options.muted { "Sound off" } else { "Sound on" });
+            }
+            Command::Coordinates => {
+                self.options.coordinates = !self.options.coordinates;
+                self.save();
             }
             Command::ToggleHud => self.hud.toggle_hud(self.now),
             Command::ToggleChat => self.hud.toggle_chat(self.now),
@@ -797,6 +826,7 @@ impl Ui {
             menu_open: self.form.is_some() || self.menu.is_some(),
             crosshair: game.camera_mode != CameraMode::ThirdFront,
             pointing_at_object: matches!(game.pointed, PointedThing::Object { .. }),
+            coordinates: self.options.coordinates,
             minimap: game.minimap.current().is_some(),
             debug_privilege: game.privileges.contains("debug"),
             debug: DebugInfo {

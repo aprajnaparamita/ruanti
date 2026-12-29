@@ -6,6 +6,7 @@
 //! choices next to it. A key that types itself goes on to the canvas and is a key like any
 //! other; all other text goes to the game as text.
 use super::page::{Shared, What, on};
+use super::touch;
 use ruanti_gui::event::{text_change, text_fits};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -53,6 +54,11 @@ struct State {
     known: RefCell<String>,
     /// The key press that may turn out to have typed a letter.
     pending: RefCell<Option<KeyboardEvent>>,
+    /// Top and height of the text cursor.
+    caret: Cell<(f32, f32)>,
+    /// The keyboard on the screen came before the field it is for: the time, by the page's clock,
+    /// until which that may still open.
+    expected: Cell<Option<f64>>,
     shared: Rc<Shared>,
 }
 
@@ -152,13 +158,16 @@ impl State {
     }
 
     /// Moves the focus without the game noticing.
-    fn focus(&self, to: Option<usize>) {
+    fn focus(&self, to: Option<usize>, shows_keyboard: bool) {
         self.is_moving.set(true);
         self.clear();
         self.pending.take();
         let from = self.active.replace(to);
         let _ = match to {
             Some(i) => {
+                // Else the keyboard on the screen comes whenever a form with a text field opens.
+                let kind = if touch::is_on() && !shows_keyboard { "none" } else { "text" };
+                let _ = self.elements[i].set_attribute("inputmode", kind);
                 let _ = self.elements[i].style().set_property("display", "block");
                 self.elements[i].focus()
             }
@@ -187,6 +196,33 @@ impl State {
 }
 
 const PASSWORD: usize = 1;
+/// Milliseconds within which a field opens after its button was touched.
+const OPENS_WITHIN: f64 = 1500.0;
+
+thread_local! {
+    static TYPING: RefCell<Option<Rc<State>>> = const { RefCell::new(None) };
+}
+
+/// See [`touch::touch_type`].
+pub(super) fn raise_keyboard(y: Option<f32>) {
+    let Some(state) = TYPING.with(|slot| slot.borrow().clone()) else { return };
+    match (y, state.active.get()) {
+        (None, active) => {
+            state.expected.set(Some(js_sys::Date::now() + OPENS_WITHIN));
+            state.focus(active.or(Some(0)), true);
+        }
+        (Some(y), Some(active)) => {
+            let (top, height) = state.caret.get();
+            if (top - height..top + height * 2.0).contains(&y) {
+                // The keyboard only comes to an element that gets the focus.
+                state.is_moving.set(true);
+                let _ = state.elements[active].blur();
+                state.focus(Some(active), true);
+            }
+        }
+        (Some(_), None) => {}
+    }
+}
 
 const STYLE: &str = "position:absolute;display:none;width:1px;margin:0;padding:0;border:0;outline:0;\
     opacity:0;pointer-events:none;overflow:hidden;background:none";
@@ -225,6 +261,8 @@ impl Typing {
             is_composing: Cell::new(false),
             known: RefCell::default(),
             pending: RefCell::default(),
+            caret: Cell::default(),
+            expected: Cell::new(None),
             shared: shared.clone(),
         });
         for element in &state.elements {
@@ -278,12 +316,18 @@ impl Typing {
                 }
             })?;
         }
+        TYPING.with(|slot| *slot.borrow_mut() = Some(state.clone()));
         Ok(Typing(state))
     }
 
     /// Gives the keyboard to the field, or back to the canvas.
     pub fn set_field(&self, field: Option<Field>) {
         let s = &*self.0;
+        if field.is_some() {
+            s.expected.set(None);
+        } else if s.expected.get().is_some_and(|until| js_sys::Date::now() < until) {
+            return;
+        }
         let wanted = field.as_ref().map(|f| usize::from(f.password));
         let focused = s.canvas.owner_document().and_then(|d| d.active_element());
         let has_focus = |i: Option<usize>| {
@@ -299,9 +343,10 @@ impl Typing {
         // Something else on the page may have it, and keeps it.
         let is_ours = has_focus(None) || has_focus(Some(0)) || has_focus(Some(PASSWORD));
         if is_ours && (s.active.get() != wanted || !has_focus(wanted)) {
-            s.focus(wanted);
+            s.focus(wanted, false);
         }
         let Some((field, element)) = field.zip(s.element()) else { return };
+        s.caret.set((field.position.y, field.height));
         if s.is_composing.get() {
             return;
         }

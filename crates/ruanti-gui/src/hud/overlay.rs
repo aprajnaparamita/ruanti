@@ -14,6 +14,8 @@ const OBJECT_CROSSHAIR_LINE: f32 = 8.0;
 /// Where the info text starts, from the left, and how wide it may get.
 const INFO_LEFT: i32 = 100;
 const INFO_WIDTH: i32 = 400;
+/// Behind the coordinates, which have to be read before any background.
+const COORDINATES: Color = Color::argb(120, 0, 0, 0);
 
 /// A name floating over an object.
 #[derive(Clone, Debug, PartialEq)]
@@ -66,6 +68,12 @@ pub struct DebugInfo<'a> {
     pub pointed_node: Option<(&'a str, u8)>,
 }
 
+/// Where a camera with this yaw looks.
+fn direction(yaw: f32) -> &'static str {
+    const DIRECTIONS: [&str; 4] = ["North +Z", "West -X", "South -Z", "East +X"];
+    DIRECTIONS[(yaw.rem_euclid(360.0) as usize + 45) % 360 / 90]
+}
+
 impl DebugInfo<'_> {
     fn minimal(&self) -> String {
         let range = self.view_range.map_or_else(|| "All".to_owned(), |r| r.to_string());
@@ -83,8 +91,7 @@ impl DebugInfo<'_> {
     fn basic(&self, pos: Vec3, yaw: f32, pitch: f32) -> String {
         let pos = pos / BS;
         let yaw = yaw.rem_euclid(360.0);
-        const DIRECTIONS: [&str; 4] = ["North +Z", "West -X", "South -Z", "East +X"];
-        let direction = DIRECTIONS[(yaw as usize + 45) % 360 / 90];
+        let direction = direction(yaw);
         let pitch = -((pitch + 180.0).rem_euclid(360.0) - 180.0);
         let mut s = format!(
             "pos: ({:.1}, {:.1}, {:.1}) | yaw: {yaw:.1}° {direction} | pitch: {pitch:.1}° | seed: {}",
@@ -191,7 +198,8 @@ impl Hud {
         let screen = view.screen.as_ivec2();
         let font = view.fonts.default_font();
         let tr = view.ctx.translations();
-        let mut top = 5;
+        let margin = self.settings.top_margin;
+        let mut top = 5 + margin;
 
         for (shown, text) in [
             (self.minimal_debug, self.minimal_debug.then(|| state.debug.minimal())),
@@ -203,6 +211,16 @@ impl Hud {
         ] {
             let Some(text) = text.filter(|_| shown) else { continue };
             let (text, size) = block(view, font, &EnrichedString::plain(&text), screen.x - 5);
+            p.text(font, &text, IVec2::new(5, top), None);
+            top += size.y;
+        }
+
+        if state.coordinates && !state.console_open {
+            // The node that the feet are in, as `/teleport` and other players count.
+            let at = (state.player_pos / BS + 0.5).floor().as_ivec3();
+            let text = format!("X {}  Y {}  Z {}  {}", at.x, at.y, at.z, direction(state.camera_yaw));
+            let (text, size) = block(view, font, &EnrichedString::plain(&text), screen.x - 5);
+            p.fill(IRect::from_size(IVec2::new(0, top), size + IVec2::new(10, 0)), COORDINATES, None);
             p.text(font, &text, IVec2::new(5, top), None);
             top += size.y;
         }
@@ -228,7 +246,7 @@ impl Hud {
             let line = view.fonts.dimension(chat_font, "Ay".chars()).y;
             let rows = px(f64::from(self.settings.recent_chat_messages) + 3.0);
             let area = IRect::from_size(
-                IVec2::new(INFO_LEFT, line.saturating_mul(rows)),
+                IVec2::new(INFO_LEFT, line.saturating_mul(rows).saturating_add(margin)),
                 IVec2::new(INFO_WIDTH, view.fonts.line_height(font) * 6),
             );
             p.text(font, &text, area.min, Some(area));
@@ -239,7 +257,9 @@ impl Hud {
             let mut text = EnrichedString::new(text, tr);
             text.set_default_color(Color::WHITE.with_alpha((255.0 * (1.0 - age * age)) as u8));
             let size = view.fonts.dimension(font, text.chars().iter().copied());
-            let pos = IVec2::new((screen.x - size.x) / 2, screen.y - 150 - size.y);
+            // The reference has 150 whatever the scale, which is on the hotbar if pixels are small.
+            let above = (150.0 * self.scale_factor(view)).max(150.0) as i32;
+            let pos = IVec2::new((screen.x - size.x) / 2, screen.y - above - size.y);
             p.text(font, &text, pos, None);
         }
     }

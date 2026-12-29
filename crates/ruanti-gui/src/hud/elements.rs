@@ -6,6 +6,7 @@ use crate::geom::{IRect, px, pxf};
 use crate::item;
 use crate::paint::Painter;
 use crate::text::{EnrichedString, strip_escapes, translate_string, unescape};
+use std::cell::RefCell;
 use ruanti_types::{
     BS, Color, DrawCmd, FontStyle, HudElement, HudKind, IVec2, InventoryList, ItemRotation, Vec2, Vec3,
     hud_flags,
@@ -127,6 +128,8 @@ struct Slots<'a> {
     size: i32,
     padding: i32,
     scale: f32,
+    /// Takes down where each slot is, if someone wants to know.
+    places: Option<&'a RefCell<Vec<(u16, IRect)>>>,
 }
 
 /// One row or column of item slots.
@@ -175,6 +178,10 @@ impl Slots<'_> {
                 _ => IVec2::new(along, padding),
             };
             let rect = IRect::from_size(pos + within, IVec2::splat(size));
+            if let Some(places) = self.places {
+                // The room between two slots belongs to them too.
+                places.borrow_mut().push((i as u16, rect.shrink(-padding)));
+            }
             let selected = i64::from(i) + 1 == row.selected;
             if selected {
                 self.highlight(p, rect);
@@ -217,6 +224,7 @@ impl Hud {
             size,
             padding: size / 12,
             scale: self.scale_factor(view),
+            places: None,
         }
     }
 
@@ -501,7 +509,7 @@ impl Hud {
 
     fn hotbar(&self, p: &mut Painter, view: &View, state: &HudState, e: &HudElement, at: IVec2) {
         let Some(list) = Hud::main_list(view) else { return };
-        let slots = self.slots(view);
+        let slots = Slots { places: Some(&self.hotbar_places), ..self.slots(view) };
         let count = i32::from(self.hotbar_len(list.items.len()));
         let selected = i64::from(state.wield_index.min(count as u16)) + 1;
         let row = |at: IVec2, count: i32, first: i32| Row {

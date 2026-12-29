@@ -8,7 +8,7 @@ use crate::paint::{Align, Painter};
 use crate::text::EnrichedString;
 use crate::widgets::{Label, Place, Widget};
 use ruanti_sim::inventory::description;
-use ruanti_types::{Color, DrawList, IVec2, ItemRotation};
+use ruanti_types::{Color, DrawList, IVec2, ItemRotation, ItemStack};
 
 /// Of the skin; only table cells use it.
 const CELL_TIP: (Color, Color) = (Color(0xC800_0000), Color(0xC8FF_FFE1));
@@ -91,20 +91,21 @@ impl FormMenu {
 
     /// The tooltip of the item under the pointer.
     fn item_tip(&self, v: &View) -> Option<Tip> {
-        if self.hand.selected.is_some() {
-            return None;
-        }
-        self.form.lists.iter().rev().find_map(|&i| {
-            let Kind::Slots(g) = &self.form.nodes[i].kind else { return None };
-            let stack = v.ctx.inventory(&g.at)?.list(&g.list)?.items.get(g.hovered?)?;
-            if stack.is_empty() {
-                return None;
-            }
+        let tip = |stack: &ItemStack| {
             let mut text = description(stack, v.ctx.items()).into_owned();
             if v.settings.tooltip_append_itemname {
                 text = format!("{text}\n[{}]", stack.name);
             }
-            Some(Tip { text, color: self.form.tip_color, background: self.form.tip_background })
+            Tip { text, color: self.form.tip_color, background: self.form.tip_background }
+        };
+        if let Some(held) = &self.hand.selected {
+            let stack = v.ctx.inventory(&held.at)?.list(&held.list)?.items.get(held.index)?;
+            return (v.settings.touch && !stack.is_empty()).then(|| tip(stack));
+        }
+        self.form.lists.iter().rev().find_map(|&i| {
+            let Kind::Slots(g) = &self.form.nodes[i].kind else { return None };
+            let stack = v.ctx.inventory(&g.at)?.list(&g.list)?.items.get(g.hovered?)?;
+            (!stack.is_empty()).then(|| tip(stack))
         })
     }
 
@@ -134,6 +135,15 @@ impl FormMenu {
         if y {
             // In the corner it must not cover the pointer.
             pos.y = if x { screen.y - 2 * size.y - gap } else { edge.y };
+        }
+        if v.settings.touch {
+            // Above the finger, or below it if there is no room.
+            let away = gap * 3 / 2;
+            pos = IVec2::new(pointer.x - size.x / 2, pointer.y - away - size.y);
+            if pos.y < 0 {
+                pos.y = pointer.y + away;
+            }
+            pos = pos.min(screen - size).max(IVec2::ZERO);
         }
         let mut label = Label::new(text);
         label.background = label.background.or(Some(tip.background));

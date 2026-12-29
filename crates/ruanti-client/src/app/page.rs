@@ -1,6 +1,7 @@
 //! What the application needs from the page around it: the callbacks the page gave us,
 //! files from the server, the numbers for whoever watches, and the browser events that Bevy
 //! does not pass on.
+use super::touch;
 use super::typing::{self, Typed, Typing};
 use crate::gpu::Gpu;
 use bevy::prelude::*;
@@ -23,6 +24,9 @@ pub struct Hooks {
     ready: Option<Function>,
     error: Option<Function>,
     ended: Option<Function>,
+    open: Option<Function>,
+    hotbar: Option<Function>,
+    aim: Option<Function>,
 }
 
 fn function(options: &JsValue, name: &str) -> Option<Function> {
@@ -36,6 +40,9 @@ impl Hooks {
             ready: function(options, "onReady"),
             error: function(options, "onError"),
             ended: function(options, "onEnded"),
+            open: function(options, "onOpen"),
+            hotbar: function(options, "onHotbar"),
+            aim: function(options, "onAim"),
         }
     }
 
@@ -209,6 +216,10 @@ pub struct Page {
     is_ready: bool,
     /// The shape of the pointer that the canvas has.
     cursor: Cell<&'static str>,
+    /// What the page was last told of the things over the world.
+    open: Cell<u8>,
+    hotbar: Cell<[f32; 4]>,
+    aim: Cell<[&'static str; 2]>,
 }
 
 impl Page {
@@ -227,7 +238,11 @@ impl Page {
             typing: None,
             is_ready: false,
             cursor: Cell::new(""),
+            open: Cell::new(0),
+            hotbar: Cell::default(),
+            aim: Cell::default(),
         };
+        touch::connect(&page.shared);
         if let Err(e) = page.listen() {
             log::warn!("cannot listen to the page's events: {e:?}");
         }
@@ -290,7 +305,7 @@ impl Page {
             // The browser only allows this just after a key or button was pressed or after we
             // let go ourselves, and complains loudly otherwise. If it is not the moment, the
             // next click does it.
-            if self.shared.released.get() || user_is_active() {
+            if !touch::is_on() && (self.shared.released.get() || user_is_active()) {
                 ask_for_pointer(canvas);
             }
         } else if self.shared.pointer_locked.get() {
@@ -307,6 +322,33 @@ impl Page {
     /// player presses Escape or goes to another window.
     pub fn pointer_taken(&self) -> bool {
         self.shared.taken.take()
+    }
+
+    /// Tells the page what is open over the world, for its controls for fingers.
+    pub fn set_open(&self, what: u8) {
+        if self.open.replace(what) != what
+            && let Some(f) = &self.hooks.open
+        {
+            let _ = f.call1(&JsValue::NULL, &what.into());
+        }
+    }
+
+    /// Tells the page where the hotbar is: left, top, right and bottom in CSS pixels.
+    pub fn set_hotbar(&self, place: [f32; 4]) {
+        if self.hotbar.replace(place) != place
+            && let Some(f) = &self.hooks.hotbar
+        {
+            let _ = f.apply(&JsValue::NULL, &place.iter().map(|n| JsValue::from(*n)).collect());
+        }
+    }
+
+    /// Tells the page what its buttons for digging and placing would do now.
+    pub fn set_aim(&self, what: [&'static str; 2]) {
+        if self.aim.replace(what) != what
+            && let Some(f) = &self.hooks.aim
+        {
+            let _ = f.call2(&JsValue::NULL, &what[0].into(), &what[1].into());
+        }
     }
 
     /// The shape of the pointer over the picture, as CSS names it.
@@ -390,7 +432,7 @@ impl Page {
                 event.prevent_default();
             }
             let _ = target.focus();
-            if shared.wants_pointer.get() && !shared.pointer_locked.get() {
+            if shared.wants_pointer.get() && !shared.pointer_locked.get() && !touch::is_on() {
                 ask_for_pointer(&target);
             }
         })?;

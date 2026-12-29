@@ -28,11 +28,18 @@ pub struct ConsoleSettings {
     pub font_size: u32,
     /// `clickable_chat_weblinks`
     pub links: bool,
+    /// Part of the screen that the short prompt opens to.
+    pub prompt_height: f32,
 }
 
 impl Default for ConsoleSettings {
     fn default() -> Self {
-        ConsoleSettings { background: Color::argb(200, 0, 0, 0), font_size: 0, links: true }
+        ConsoleSettings {
+            background: Color::argb(200, 0, 0, 0),
+            font_size: 0,
+            links: true,
+            prompt_height: 0.2,
+        }
     }
 }
 
@@ -157,7 +164,7 @@ impl Console {
         if self.open || self.inhibit > 0 {
             return;
         }
-        self.open(view, chat, 0.2);
+        self.open(view, chat, self.settings.prompt_height);
         self.close_on_enter = true;
         let typed = chat.prompt.line();
         chat.prompt.add_to_history(&typed);

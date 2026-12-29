@@ -671,9 +671,9 @@ const parts = {
     await at(6, 7.4, 3, 2.45);
     await sleep(400);
     // The check box "Sound off", and the slider for the field of view.
-    await at(11, 9.9, 0.8, 6.3);
+    await at(11, 10.6, 0.8, 6.3);
     await sleep(200);
-    const [x, y] = menuPlace(11, 9.9, 7.5, 3.6);
+    const [x, y] = menuPlace(11, 10.6, 7.5, 3.6);
     await p.page.mouse.click(x, y);
     await sleep(300);
     await p.shot('menus-settings');

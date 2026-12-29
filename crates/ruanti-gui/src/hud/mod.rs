@@ -11,9 +11,11 @@ mod tests;
 pub use overlay::{DebugInfo, Nametag};
 
 use crate::ctx::View;
+use crate::geom::IRect;
 use crate::paint::Painter;
 use ruanti_proto::{HudChange, HudParam};
 use ruanti_types::{Color, DrawList, HudElement, HudKind, InventoryLocation, Vec2, Vec3, hud_flags};
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 /// Where a point of the world is on the screen.
@@ -54,6 +56,8 @@ pub struct HudSettings {
     pub chat_font_size: u32,
     /// `show_nametag_backgrounds`
     pub nametag_backgrounds: bool,
+    /// Physical pixels that the texts at the top leave free above them, for buttons over the picture.
+    pub top_margin: i32,
 }
 
 impl Default for HudSettings {
@@ -65,6 +69,7 @@ impl Default for HudSettings {
             recent_chat_messages: 6,
             chat_font_size: 0,
             nametag_backgrounds: true,
+            top_margin: 0,
         }
     }
 }
@@ -95,6 +100,8 @@ pub struct HudState<'a> {
     /// The camera mode and the controls allow a crosshair. The HUD flag is checked here.
     pub crosshair: bool,
     pub pointing_at_object: bool,
+    /// Show where the player is.
+    pub coordinates: bool,
     /// The minimap is switched to a mode other than off.
     pub minimap: bool,
     /// The player has the `debug` privilege.
@@ -124,6 +131,7 @@ impl Default for HudState<'_> {
             menu_open: false,
             crosshair: true,
             pointing_at_object: false,
+            coordinates: false,
             minimap: false,
             debug_privilege: false,
             debug: DebugInfo::default(),
@@ -152,6 +160,8 @@ pub struct Hud {
     minimal_debug: bool,
     basic_debug: bool,
     status: Option<(String, u64)>,
+    /// The hotbar's slots as they were last drawn.
+    hotbar_places: RefCell<Vec<(u16, IRect)>>,
 }
 
 impl Default for Hud {
@@ -184,6 +194,7 @@ impl Hud {
             minimal_debug: false,
             basic_debug: false,
             status: None,
+            hotbar_places: RefCell::default(),
         }
     }
 
@@ -317,6 +328,7 @@ impl Hud {
         if self.status.as_ref().is_some_and(|(_, at)| view.now.saturating_sub(*at) >= STATUS_MS) {
             self.status = None;
         }
+        self.hotbar_places.borrow_mut().clear();
         let mut p = Painter::new(view.env(), out);
         if self.show_hud && state.crosshair && self.flags & hud_flags::CROSSHAIR != 0 {
             self.crosshair(&mut p, view, state.pointing_at_object);
@@ -327,6 +339,11 @@ impl Hud {
         }
         self.texts(&mut p, view, state);
         p.finish();
+    }
+
+    /// Where the last [`Hud::draw`] put the slots of the hotbar, by number, for fingers.
+    pub fn hotbar_places(&self) -> Vec<(u16, IRect)> {
+        self.hotbar_places.borrow().clone()
     }
 
     /// Pixels per HUD unit.

@@ -1006,6 +1006,37 @@ fn item_tooltips_and_looks() {
     assert_eq!(fills("listcolors[red;blue;green]") - fills("listcolors[red;blue]"), 4, "a border");
 }
 
+#[test]
+fn fingers() {
+    let mut t = slots(&["stone 10", "stone 20"], &["dirt 5"]);
+    t.settings.touch = true;
+    let tap = |t: &mut T, i: i32, after: u64, off: i32| {
+        t.now += after;
+        let p = slot(t, i) + off;
+        let mut out = t.move_to(p, false);
+        out.extend(t.down(p, Left, false));
+        out.extend(t.up(p, Left, false));
+        wire(&out)
+    };
+    // The name of what is held, above the finger.
+    assert!(tap(&mut t, 0, 1000, 0).is_empty());
+    assert_eq!((t.hand(), t.texts()), (10, vec!["20".into(), "5".into(), "A stone".into(), "10".into()]));
+    // The second tap sends it to the other list, though it is not in quite the same place.
+    assert_eq!(tap(&mut t, 0, 200, 12), ["MoveSomewhere 10 current_player main 0 current_player chest"]);
+    assert_eq!((t.hand(), contents(&t, "chest")), (0, "d5 s10 - -".into()));
+    // And back.
+    tap(&mut t, 100, 1000, 0);
+    assert_eq!(tap(&mut t, 100, 200, 0), ["MoveSomewhere 5 current_player chest 0 current_player main"]);
+    // Slow taps take up and put back.
+    tap(&mut t, 1, 1000, 0);
+    assert!(tap(&mut t, 1, 1000, 0).is_empty());
+    assert_eq!((t.hand(), contents(&t, "main")), (0, "d5 s20 - - - - - -".into()));
+    // Two quick taps to put something down only do that.
+    tap(&mut t, 1, 1000, 0);
+    assert_eq!(tap(&mut t, 3, 1000, 0), ["Move 20 current_player main 1 current_player main 3"]);
+    assert!(tap(&mut t, 3, 200, 0).is_empty());
+}
+
 // ---- real forms ----
 
 /// Open, draw and use every form in a file made by `tools/dump_forms`.

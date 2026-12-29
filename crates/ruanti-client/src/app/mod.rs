@@ -7,6 +7,7 @@ pub mod input;
 pub mod page;
 pub mod play;
 pub mod render;
+pub mod touch;
 pub mod typing;
 pub mod view;
 
@@ -73,6 +74,11 @@ impl Launch {
     /// - `name`, `password`, `language`: who joins
     /// - `onStatus(text, fraction, stuck)`, `onReady()`, `onError(text)`,
     ///   `onEnded(message, retry, code)`: what the page wants to hear
+    /// - `onOpen(what)`: what lies over the world has changed: 0 nothing, 1 a form, 2 a menu,
+    ///   4 the chat, or a sum of these
+    /// - `onHotbar(left, top, right, bottom)`: where the hotbar is, in CSS pixels
+    /// - `onAim(first, second)`: what the buttons for digging (`dig`, `hit` or `use`) and placing
+    ///   (`place`, `item` or `use`) would do now
     pub fn from_js(options: &JsValue) -> Result<Launch, String> {
         let base = text(options, "base").ok_or("start needs the address of its folder")?;
         let query = Query::parse(&text(options, "query").unwrap_or_default());
