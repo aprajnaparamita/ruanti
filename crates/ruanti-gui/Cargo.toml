@@ -1,0 +1,19 @@
+[package]
+name = "ruanti-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+ruanti-proto.workspace = true
+ruanti-sim.workspace = true
+thiserror.workspace = true
+log.workspace = true
+skrifa = "0.50.0"
+ab_glyph_rasterizer = "0.1.10"
+miniz_oxide = "0.9.1"
+
+[dev-dependencies]
+png = "0.18"
+ruanti-tex.workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "ruanti-gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+env_logger = { version = "0.11", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+http-body = "1"
+log.workspace = true
+# TLS is configured by hand (ring, built-in roots), so that the static binary needs no files.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+sha1 = "0.11"
+thiserror.workspace = true
+tokio = { version = "1.55", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+toml = "1"
+tower-http = { version = "0.7", features = ["compression-gzip", "fs"] }
+url = "2"
+webpki-roots = "1"
+
+[dev-dependencies]
+tokio = { version = "1.55", features = ["test-util"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }

@@ -1,0 +1,11 @@
+[package]
+name = "ruanti-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+glam.workspace = true
+thiserror.workspace = true
+log.workspace = true

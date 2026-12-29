@@ -1,0 +1,1247 @@
+===== chest_of_everything:getitem
+size[10,10.5]list[detached:chest_of_everything_items_fake;main;0,0;10,5;0]list[current_player;main;0,6.75;9,4;]label[9,5.1;(T@chest_of_everything)Trash:E]list[detached:chest_of_everything_trash_fake;main;9,5.5;1,1]field[2.2,5.75;4,1;search;;]field_enter_after_edit[search;true]field_close_on_enter[search;false]button[6,5.45;1.6,1;search_button_start;(T@chest_of_everything)SearchE]button[7.6,5.45;0.8,1;search_button_reset;(T@chest_of_everything)XE]tooltip[search_button_reset;(T@chest_of_everything)Reset searchE]button[0,5.45;1,1;chest_of_everything_prev;(T@chest_of_everything)<E]button[1,5.45;1,1;chest_of_everything_next;(T@chest_of_everything)>E]label[0,5.1;(T@chest_of_everything)Page: F1E/F10EE]listring[detached:chest_of_everything_items_fake;main]listring[current_player;main]listring[detached:chest_of_everything_trash_fake;main]
+===== soundstuff:jukebox@(0, 10, 0)
+		formspec_version[6]
+		size[14,12]
+			container[0.5,0.5]
+		box[-0.1,-0.1;4.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;SimpleSoundSpec]
+		style[*;font=mono]
+		field[0.00,1.00;4,0.75;sss.name;name;]
+		field[0.00,2.25;1,0.75;sss.gain;gain;]
+		field[1.25,2.25;1,0.75;sss.pitch;pitch;]
+		field[2.50,2.25;1,0.75;sss.fade;fade;]
+		container_end[]
+		field_close_on_enter[sss.name;false]
+		field_close_on_enter[sss.gain;false]
+		field_close_on_enter[sss.pitch;false]
+		field_close_on_enter[sss.fade;false]
+			container[5.5,0.5]
+		box[-0.1,-0.1;4.2,10.7;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;sound parameter table]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;sparam.gain;gain;]
+		field[1.25,1;1,0.75;sparam.pitch;pitch;]
+		field[2.50,1;1,0.75;sparam.fade;fade;]
+		field[0,2.25;4,0.75;sparam.start_time;start_time;]
+		field[0,3.50;4,0.75;sparam.loop;loop;]
+		field[0,4.75;4,0.75;sparam.pos;pos;(0\, 10\, 0)]
+		field[0,6.00;4,0.75;sparam.object;object;]
+		field[0,7.25;4,0.75;sparam.to_player;to_player;]
+		field[0,8.50;4,0.75;sparam.exclude_player;exclude_player;]
+		field[0,9.75;4,0.75;sparam.max_hear_distance;max_hear_distance;]
+		container_end[]
+		field_close_on_enter[sparam.gain;false]
+		field_close_on_enter[sparam.pitch;false]
+		field_close_on_enter[sparam.fade;false]
+		field_close_on_enter[sparam.start_time;false]
+		field_close_on_enter[sparam.loop;false]
+		field_close_on_enter[sparam.pos;false]
+		field_close_on_enter[sparam.object;false]
+		field_close_on_enter[sparam.to_player;false]
+		field_close_on_enter[sparam.exclude_player;false]
+		field_close_on_enter[sparam.max_hear_distance;false]
+		tooltip[sparam.object;Get a name with the Branding Iron.]
+			container[10.75,3]
+		box[-0.1,-0.1;3.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;fade]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;fade.step;step;]
+		field[1.25,1;1,0.75;fade.gain;gain;]
+				box[0,2;3,0.75;#363636FF]
+			label[0.25,2.375;no sound]
+				container_end[]
+		field_close_on_enter[fade.step;false]
+		field_close_on_enter[fade.gain;false]
+			checkbox[0.5,5;ephemeral;ephemeral;]
+				container[10.75,0.5]
+			button[0,0;3,0.75;btn_play;Play]
+			container_end[]
+				button_exit[10.75,11;3,0.75;btn_save_quit;Save & Quit]
+	
+===== 
+size[8,9]list[current_name;main;0,0;8,4;]list[current_player;main;0,5;8,4;]listring[]
+===== 
+size[8,9]list[detached:detached_inventory;main;0,0;8,3;0]list[current_player;main;0,5;8,4;]listring[]
+===== testtools:node_meta_editor
+size[15,9]label[0,0;(T@testtools)Current keys:E]textlist[0,0.5;2.5,6.5;keylist;]field[3,0.5;12,1;key;(T@testtools)KeyE;]textarea[3,1.5;12,6;value;(T@testtools)Value (use empty value to delete key)E;]button[4,8;3,1;set;(T@testtools)Set valueE]label[0,7.2;(T@testtools)pos = F(0\,10\,0)EE]
+===== testtools:entity_list
+size[9,9]textlist[0,0;9,8;entity_list;__builtin:falling_node,__builtin:item,broken:entity_with_empty_definition,callbacks:callback,callbacks:callback_puncher,callbacks:callback_step,gltf:blender_cube,gltf:blender_cube_glb,gltf:blender_cube_matrix_transform,gltf:blender_cube_scaled,gltf:frog,gltf:minimal_triangle,gltf:multi_track,gltf:simple_skin,gltf:simple_skin_step,gltf:snow_man,gltf:spider,gltf:spider_animated,gltf:triangle_with_vertex_stride,gltf:triangle_without_indices,soundstuff:bigfoot,soundstuff:racecar,testentities:armorball,testentities:blocking_pointable,testentities:cool_guy,testentities:cube,testentities:item,testentities:lava_flan,testentities:mesh,testentities:mesh_unshaded,testentities:nametag,testentities:node,testentities:not_pointable,testentities:observable,testentities:pointable,testentities:sam,testentities:selectionbox,testentities:sprite,testentities:step_up_test,testentities:upright_animated,testentities:upright_sprite,testentities:wielditem,testentities:yawsprite,testtools:visual_box,unittests:callbacks,unittests:dummy;;false]button[0,8;4,1;spawn;Spawn entity]
+===== testtools:object_editor
+size[9,9]label[0,0;(T@testtools)Object properties of player “FfakeE”E]textlist[0,0.5;9,7.5;object_props;breath_max = 10,collisionbox = {	0\,	0\,	0\,	1\,	1\,	1\,},eye_height = 1.6,hp_max = 20,textures = {	"a.png"\,},visual_size = {	x = 1\,	y = 1\,};;false]field[0.2,8.75;8,1;value;(T@testtools)ValueE;]field_close_on_enter[value;false]button[8,8.5;1,1;submit;(T@testtools)SubmitE]
+===== testtools:node_setter
+size[4,4]field[0.5,1;3,1;nodename;(T@testtools)Node name (itemstring):E;]field[0.5,2;3,1;param2;(T@testtools)param2:E;0]button_exit[0.5,3;3,1;submit;(T@testtools)SubmitE]
+===== testtools:item_meta_editor
+size[15,9]label[0,0;(T@testtools)Current keys:E]textlist[0,0.5;2.5,6.5;keylist;]field[3,0.5;12,1;key;(T@testtools)KeyE;]textarea[3,1.5;12,6;value;(T@testtools)Value (use empty value to delete key)E;]button[4,8;3,1;set;(T@testtools)Set valueE]label[0,7.2;(T@testtools)item = Fbasetools:axe_steelEE]
+===== lighting
+formspec_version[2]size[15,38.7]position[0.99,0.15]anchor[1,0]padding[0.05,0.1]no_prepend[]label[1,1;Shadows]label[2,2;Shadow Intensity]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,2.7;12,1;horizontal;shadows.intensity;0]label[1,5.7;Exposure]label[2,6.7;Minimum Luminance]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,7.4;12,1;horizontal;exposure.luminance_min;500]label[2,9.4;Maximum Luminance]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,10.1;12,1;horizontal;exposure.luminance_max;500]label[2,12.1;Exposure Correction]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,12.8;12,1;horizontal;exposure.exposure_correction;500]label[2,14.8;Bright light adaptation speed]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,15.5;12,1;horizontal;exposure.speed_dark_bright;500]label[2,17.5;Dark scene adaptation speed]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,18.2;12,1;horizontal;exposure.speed_bright_dark;500]label[2,20.2;Power factor for center-weighting]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,20.9;12,1;horizontal;exposure.center_weight_power;0]label[1,23.9;Bloom]label[2,24.9;Intensity]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,25.6;12,1;horizontal;bloom.intensity;0]label[2,27.6;Strength Factor]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,28.3;12,1;horizontal;bloom.strength_factor;0]label[2,30.3;Radius]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,31;12,1;horizontal;bloom.radius;0]label[1,34;Volumetric Lighting]label[2,35;Strength]scrollbaroptions[min=0;max=1000;smallstep=10;largestep=100;thumbsize=10]scrollbar[2,35.7;12,1;horizontal;volumetric_light.strength;0]
+===== testfullscreenfs:fs
+formspec_version[4]size[25.000000,14.000000]padding[0,0]bgcolor[;true]button[0.000000,0.000000;1,1;tl;TL]button[24.000000,0.000000;1,1;tr;TR]button[24.000000,13.000000;1,1;br;BR]button[0.000000,13.000000;1,1;bl;BL]label[12.500000,7.000000;Fullscreen]label[12.500000,8.000000;Touch controls disabled]
+===== __builtin:help_cmds
+		size[13,7.5]
+		label[0,-0.1;(T@__builtin)Available commands: (see also: /help <cmd>)E]
+		tablecolumns[color;tree;text;text]
+		table[0,0.5;12.8,4.8;list;#FFF,0,(T@__builtin)CommandE,(T@__builtin)ParametersE,#7AF,0,*builtin*,,#7F7,1,admin,,#7F7,1,auth_reload,,#BBB,1,ban,(T@__builtin)\[<name>\]E,#7F7,1,clearinv,(T@__builtin)\[<name>\]E,#7F7,1,clearobjects,(T@__builtin)\[full | quick\]E,#BBB,1,clearpassword,(T@__builtin)<name>E,#7F7,1,days,,#7F7,1,deleteblocks,(T@__builtin)(here \[<radius>\]) | (<pos1> <pos2>)E,#7F7,1,emergeblocks,(T@__builtin)(here \[<radius>\]) | (<pos1> <pos2>)E,#7F7,1,fixlight,(T@__builtin)(here \[<radius>\]) | (<pos1> <pos2>)E,#7F7,1,give,(T@__builtin)<name> <ItemString> \[<count> \[<wear>\]\]E,#7F7,1,giveme,(T@__builtin)<ItemString> \[<count> \[<wear>\]\]E,#7F7,1,grant,(T@__builtin)<name> (<privilege> \[\, <privilege2> \[<...>\]\] | all)E,#7F7,1,grantme,(T@__builtin)<privilege> \[\, <privilege2> \[<...>\]\] | allE,#BBB,1,haspriv,(T@__builtin)<privilege>E,#7F7,1,help,(T@__builtin)\[all | privs | <cmd>\] \[-t\]E,#BBB,1,kick,(T@__builtin)<name> \[<reason>\]E,#7F7,1,kill,(T@__builtin)\[<name>\]E,#7F7,1,last-login,(T@__builtin)\[<name>\]E,#BBB,1,me,(T@__builtin)<action>E,#7F7,1,mods,,#BBB,1,msg,(T@__builtin)<name> <message>E,#7F7,1,privs,(T@__builtin)\[<name>\]E,#7F7,1,pulverize,,#7F7,1,remove_player,(T@__builtin)<name>E,#7F7,1,revoke,(T@__builtin)<name> (<privilege> \[\, <privilege2> \[<...>\]\] | all)E,#7F7,1,revokeme,(T@__builtin)<privilege> \[\, <privilege2> \[<...>\]\] | allE,#BBB,1,rollback,(T@__builtin)(<name> \[<seconds>\]) | (:<actor> \[<seconds>\])E,#BBB,1,rollback_check,(T@__builtin)\[<range>\] \[<seconds>\] \[<limit>\]E,#7F7,1,set,(T@__builtin)(\[-n\] <name> <value>) | <name>E,#BBB,1,setpassword,(T@__builtin)<name> <password>E,#7F7,1,shutdown,(T@__builtin)\[<delay_in_seconds> | -1\] \[-r\] \[<message>\]E,#7F7,1,spawnentity,(T@__builtin)<EntityName> \[<X>\,<Y>\,<Z>\]E,#7F7,1,status,,#BBB,1,teleport,(T@__builtin)<X>\,<Y>\,<Z> | <to_name> | <name> <X>\,<Y>\,<Z> | <name> <to_name>E,#7F7,1,time,(T@__builtin)\[<0..23>:<0..59> | <0..24000>\]E,#BBB,1,unban,(T@__builtin)<name> | <IP_address>E,#7AF,0,basetools,,#7F7,1,wear_color,\[idx\],#7AF,0,benchmarks,,#7F7,1,bench_bulk_get_node,,#7F7,1,bench_bulk_get_node_raw,,#7F7,1,bench_bulk_get_node_raw2,,#7F7,1,bench_bulk_get_node_vm,,#7F7,1,bench_bulk_set_node,,#7F7,1,bench_bulk_swap_node,,#7F7,1,bench_content2name,,#7F7,1,bench_name2content,,#7F7,1,bench_table_copy_vecs,,#7AF,0,give_initial_stuff,,#7F7,1,stuff,,#7AF,0,gltf,,#7F7,1,show_model,<model> \[textures\],#7F7,1,spider_army,,#7AF,0,lighting,,#7F7,1,set_lighting,,#7AF,0,soundstuff,,#7F7,1,spawn_bigfoot,,#7AF,0,testeditor,,#7F7,1,player_editor,<clouds|hud_flags|lighting|physics|sky|armor|sun|flags|moon|nametag|stars>,#7AF,0,testformspec,,#7F7,1,test_formspec,,#7F7,1,test_formspec_callbacks,\[ 0 | 1 | 2 \],#7AF,0,testfullscreenfs,,#7F7,1,testfullscreenfs,,#7AF,0,testhud,,#7F7,1,hudfonts,\[<HUD elements>\],#7F7,1,hudfontsize,,#7F7,1,hudhotbars,\[ add | remove \],#7F7,1,hudinventories,\[ add | remove \],#7F7,1,hudprint,,#7F7,1,hudtoggleflag,\[ hotbar | healthbar | crosshair | wielditem | breathbar | minimap | minimap_radar | basic_debug | chat \],#7F7,1,hudtogglehideable,,#7F7,1,hudunhideable,\[ add | remove \],#7F7,1,hudwaypoints,\[ add | add_change | remove \],#7F7,1,zoomfov,\[<FOV>\],#7AF,0,testnodes,,#7F7,1,test_place_nodes,\[ no_param2 \],#7AF,0,testtranslations,,#7F7,1,testtranslations,,#7AF,0,unittests,,#7F7,1,item_description,,#BBB,1,unittests,,#7AF,0,util_commands,,#7F7,1,detach,\[<radius>\],#7F7,1,dump_item,,#7F7,1,dump_itemdef,,#7F7,1,dump_wear_bar,,#7F7,1,hotbar,<size>,#7F7,1,hp,<hp>,#7F7,1,infplace,,#7F7,1,mapblock_stats,,#7F7,1,mapblocks_spring,<active|loaded|loadable>,#7F7,1,mapblocks_winter,<active|loaded|loadable>,#7F7,1,set_displayed_itemcount,(-s "<string>" \[-c <color>\]) | -a <alignment_num>,#7F7,1,set_saturation,<saturation>,#7F7,1,use_tool,(dig <group> <leveldiff>) | (hit <damage_group> <time_from_last_punch>) \[<uses>\];0]
+		box[0,5.5;12.8,1.5;]
+		textarea[0.35,5.55;12.9,1.7;;;(T@__builtin)For more information\, click on any entry in the list.E
+(T@__builtin)Double-click to copy the entry to the chat history.E]
+		button_exit[5,7;3,1;quit;(T@__builtin)CloseE]
+	
+===== testformspec:formspec
+formspec_version[3]size[12,13]label[0.375,0.375;Styled - (c@#F00)red text(c@#fff) (c@#77FF00CC)green text(c@#fff)]label[6.375,0.375;Unstyled]box[0,0.75;12,0.1;#999]box[6,0.85;0.1,11.15;#999]container[0.375,1.225]	style[one_btn1;bgcolor=red;textcolor=yellow;bgcolor_hovered=orange;
+		bgcolor_pressed=purple]
+	button_url_exit[0,0;2.5,0.8;one_btn1;Button;https://u:p@wikipediа.org:1233/heIIoll?a=b#c]
+
+	style[one_btn2;border=false;textcolor=cyan] button[0,1.05;2.5,0.8;one_btn2;Text (c@#FF0)Yellow(c@#fff)]
+
+	style[one_btn3;bgimg=testformspec_button_image.png;bgimg_hovered=testformspec_hovered.png;
+		bgimg_pressed=testformspec_pressed.png]
+	button[0,2.1;1,1;one_btn3;Border]
+
+	style[one_btn4;bgimg=testformspec_button_image.png;bgimg_hovered=testformspec_hovered.png;
+		bgimg_pressed=testformspec_pressed.png;border=false]
+	button[1.25,2.1;1,1;one_btn4;NoBor]
+
+	style[one_btn5;bgimg=testformspec_button_image.png;bgimg_hovered=testformspec_hovered.png;
+		bgimg_pressed=testformspec_pressed.png;border=false;alpha=false]
+	button[0,3.35;1,1;one_btn5;Alph]
+
+	style[one_btn6;border=true]
+	image_button[0,4.6;1,1;testformspec_button_image.png;one_btn6;Border]
+
+	style[one_btn7;border=false]
+	image_button[1.25,4.6;1,1;testformspec_button_image.png;one_btn7;NoBor]
+
+	style[one_btn8;border=false]
+	image_button[0,5.85;1,1;testformspec_button_image.png;one_btn8;Border;false;true;testformspec_pressed.png]
+
+	style[one_btn9;border=true]
+	image_button[1.25,5.85;1,1;testformspec_button_image.png;one_btn9;NoBor;false;false;testformspec_pressed.png]
+
+	style[one_btn10;alpha=false]
+	image_button[0,7.1;1,1;testformspec_button_image.png;one_btn10;NoAlpha]
+
+	style[one_btn11;alpha=true]
+	image_button[1.25,7.1;1,1;testformspec_button_image.png;one_btn11;Alpha]
+
+	style[one_btn12;border=true]
+	item_image_button[0,8.35;1,1;testformspec:item;one_btn12;Border]
+
+	style[one_btn13;border=false]
+	item_image_button[1.25,8.35;1,1;testformspec:item;one_btn13;NoBor]
+
+	style[one_btn14;border=false;bgimg=testformspec_bg.png;fgimg=testformspec_button_image.png]
+	style[one_btn14:hovered;bgimg=testformspec_bg_hovered.png;fgimg=testformspec_hovered.png;textcolor=yellow]
+	style[one_btn14:pressed;bgimg=testformspec_bg_pressed.png;fgimg=testformspec_pressed.png;textcolor=blue]
+	style[one_btn14:hovered+pressed;textcolor=purple]
+	style[one_btn14:focused;textcolor=red]
+	image_button[0,9.6;1,1;testformspec_button_image.png;one_btn14;Bg]
+
+	style[one_btn15;border=false;bgcolor=#1cc;bgimg=testformspec_bg.png;bgimg_hovered=testformspec_bg_hovered.png;bgimg_pressed=testformspec_bg_pressed.png]
+	item_image_button[1.25,9.6;1,1;testformspec:item;one_btn15;Bg]
+
+	style[one_btn16;border=false;bgimg=testformspec_bg_9slice.png;bgimg_middle=4,6;padding=5,7;fgimg=testformspec_bg.png;fgimg_middle=1]
+	style[one_btn16:hovered;bgimg=testformspec_bg_9slice_hovered.png;fgimg=testformspec_bg_hovered.png]
+	style[one_btn16:pressed;bgimg=testformspec_bg_9slice_pressed.png;fgimg=testformspec_bg_pressed.png]
+	style[one_btn16:focused;bgimg=testformspec_bg_9slice_focused.png;fgimg=testformspec_bg_focused.png]
+	image_button[2.5,9.6;2,1;;one_btn16;9-Slice Bg]
+
+
+	container[2.75,0]
+
+	style[one_tb1;textcolor=Yellow]
+	tabheader[0,3;2.5,0.63;one_tb1;Yellow,Text,Tabs;1;false;false]
+
+	style[one_f1;textcolor=yellow]
+	field[0,4.25;2.5,0.8;one_f1;Field One;Yellow Text]
+
+	style[one_f2;border=false;textcolor=cyan]
+	field[0,5.75;2.5,0.8;one_f2;Field Two;Borderless Cyan Text]
+
+	style[one_f3;textcolor=yellow]
+	textarea[0,7.025;2.5,0.8;one_f3;Label;Yellow Text
+Line two ]
+
+	style[one_f4;border=false;textcolor=cyan]
+	textarea[0,8.324999999999999;2.5,0.8;one_f4;Label;Borderless Cyan Text
+Line two ]
+
+	container_end[]
+container_end[]container[6.375,1.225]	
+	button_url_exit[0,0;2.5,0.8;two_btn1;Button;https://u:p@wikipediа.org:1233/heIIoll?a=b#c]
+
+	 button[0,1.05;2.5,0.8;two_btn2;Text (c@#FF0)Yellow(c@#fff)]
+
+	
+	button[0,2.1;1,1;two_btn3;Border]
+
+	
+	button[1.25,2.1;1,1;two_btn4;NoBor]
+
+	
+	button[0,3.35;1,1;two_btn5;Alph]
+
+	
+	image_button[0,4.6;1,1;testformspec_button_image.png;two_btn6;Border]
+
+	
+	image_button[1.25,4.6;1,1;testformspec_button_image.png;two_btn7;NoBor]
+
+	
+	image_button[0,5.85;1,1;testformspec_button_image.png;two_btn8;Border;false;true;testformspec_pressed.png]
+
+	
+	image_button[1.25,5.85;1,1;testformspec_button_image.png;two_btn9;NoBor;false;false;testformspec_pressed.png]
+
+	
+	image_button[0,7.1;1,1;testformspec_button_image.png;two_btn10;NoAlpha]
+
+	
+	image_button[1.25,7.1;1,1;testformspec_button_image.png;two_btn11;Alpha]
+
+	
+	item_image_button[0,8.35;1,1;testformspec:item;two_btn12;Border]
+
+	
+	item_image_button[1.25,8.35;1,1;testformspec:item;two_btn13;NoBor]
+
+	
+	
+	
+	
+	
+	image_button[0,9.6;1,1;testformspec_button_image.png;two_btn14;Bg]
+
+	
+	item_image_button[1.25,9.6;1,1;testformspec:item;two_btn15;Bg]
+
+	
+	
+	
+	
+	image_button[2.5,9.6;2,1;;two_btn16;9-Slice Bg]
+
+
+	container[2.75,0]
+
+	
+	tabheader[0,3;2.5,0.63;two_tb1;Yellow,Text,Tabs;1;false;false]
+
+	
+	field[0,4.25;2.5,0.8;two_f1;Field One;Yellow Text]
+
+	
+	field[0,5.75;2.5,0.8;two_f2;Field Two;Borderless Cyan Text]
+
+	
+	textarea[0,7.025;2.5,0.8;two_f3;Label;Yellow Text
+Line two ]
+
+	
+	textarea[0,8.324999999999999;2.5,0.8;two_f4;Label;Borderless Cyan Text
+Line two ]
+
+	container_end[]
+container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;2;false;false]
+===== gltf:model
+formspec_version[7]size[10,10]model[0,0;10,10;model;gltf_.gltf;gltf_.png;0,0;true;true;0,0;0]
+===== chest_of_everything:getitem
+size[10,10.5]list[detached:chest_of_everything_items_fake;main;0,0;10,5;50]list[current_player;main;0,6.75;9,4;]label[9,5.1;(T@chest_of_everything)Trash:E]list[detached:chest_of_everything_trash_fake;main;9,5.5;1,1]field[2.2,5.75;4,1;search;;]field_enter_after_edit[search;true]field_close_on_enter[search;false]button[6,5.45;1.6,1;search_button_start;(T@chest_of_everything)SearchE]button[7.6,5.45;0.8,1;search_button_reset;(T@chest_of_everything)XE]tooltip[search_button_reset;(T@chest_of_everything)Reset searchE]button[0,5.45;1,1;chest_of_everything_prev;(T@chest_of_everything)<E]button[1,5.45;1,1;chest_of_everything_next;(T@chest_of_everything)>E]label[0,5.1;(T@chest_of_everything)Page: F2E/F10EE]listring[detached:chest_of_everything_items_fake;main]listring[current_player;main]listring[detached:chest_of_everything_trash_fake;main]
+===== soundstuff:jukebox@(0, 10, 0)
+		formspec_version[6]
+		size[14,12]
+			container[0.5,0.5]
+		box[-0.1,-0.1;4.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;SimpleSoundSpec]
+		style[*;font=mono]
+		field[0.00,1.00;4,0.75;sss.name;name;]
+		field[0.00,2.25;1,0.75;sss.gain;gain;]
+		field[1.25,2.25;1,0.75;sss.pitch;pitch;]
+		field[2.50,2.25;1,0.75;sss.fade;fade;]
+		container_end[]
+		field_close_on_enter[sss.name;false]
+		field_close_on_enter[sss.gain;false]
+		field_close_on_enter[sss.pitch;false]
+		field_close_on_enter[sss.fade;false]
+			container[5.5,0.5]
+		box[-0.1,-0.1;4.2,10.7;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;sound parameter table]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;sparam.gain;gain;]
+		field[1.25,1;1,0.75;sparam.pitch;pitch;]
+		field[2.50,1;1,0.75;sparam.fade;fade;]
+		field[0,2.25;4,0.75;sparam.start_time;start_time;]
+		field[0,3.50;4,0.75;sparam.loop;loop;]
+		field[0,4.75;4,0.75;sparam.pos;pos;]
+		field[0,6.00;4,0.75;sparam.object;object;]
+		field[0,7.25;4,0.75;sparam.to_player;to_player;]
+		field[0,8.50;4,0.75;sparam.exclude_player;exclude_player;]
+		field[0,9.75;4,0.75;sparam.max_hear_distance;max_hear_distance;]
+		container_end[]
+		field_close_on_enter[sparam.gain;false]
+		field_close_on_enter[sparam.pitch;false]
+		field_close_on_enter[sparam.fade;false]
+		field_close_on_enter[sparam.start_time;false]
+		field_close_on_enter[sparam.loop;false]
+		field_close_on_enter[sparam.pos;false]
+		field_close_on_enter[sparam.object;false]
+		field_close_on_enter[sparam.to_player;false]
+		field_close_on_enter[sparam.exclude_player;false]
+		field_close_on_enter[sparam.max_hear_distance;false]
+		tooltip[sparam.object;Get a name with the Branding Iron.]
+			container[10.75,3]
+		box[-0.1,-0.1;3.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;fade]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;fade.step;step;]
+		field[1.25,1;1,0.75;fade.gain;gain;]
+				button[0,2;3,0.75;btn_fade;Fade]
+				container_end[]
+		field_close_on_enter[fade.step;false]
+		field_close_on_enter[fade.gain;false]
+			checkbox[0.5,5;ephemeral;ephemeral;]
+				container[10.75,0.5]
+			button[0,0;3,0.75;btn_stop;Stop]
+			button[0,1;3,0.75;btn_release;Release]
+			container_end[]
+				button_exit[10.75,11;3,0.75;btn_save_quit;Save & Quit]
+	
+===== testformspec:formspec
+		formspec_version[3]
+		size[12,13]
+		allow_close[false]
+		image_button[0,0;1,1;logo.png;rc_image_button_1x1;1x1]
+		image_button_exit[1,0;2,2;logo.png;rc_image_button_2x2;2x2 exit]
+		button[0,2;1,1;rc_button_1x1;1x1]
+		button_exit[1,2;2,2;rc_button_2x2;2x2 exit]
+		item_image[0,4;1,1;air]
+		item_image[1,4;2,2;air]
+		item_image_button[0,6;1,1;testformspec:node;rc_item_image_button_1x1;1x1]
+		item_image_button[1,6;2,2;testformspec:node;rc_item_image_button_2x2;2x2]
+		field[3,.5;3,.5;rc_field;Field;text]
+		pwdfield[6,.5;3,1;rc_pwdfield;Password Field]
+		field[3,1;3,1;;Read-Only Field;text]
+		textarea[3,2;3,.5;rc_textarea_small;Textarea;text]
+		textarea[6,2;3,2;rc_textarea_big;Textarea;text\nmore text]
+		textarea[3,3;3,1;;Read-Only Textarea;text\nmore text]
+		textlist[3,4;3,2;rc_textlist;Textlist,Perfect Coordinates;1;false]
+		tableoptions[highlight=#ABCDEF75;background=#00000055;border=false]
+		table[6,4;3,2;rc_table;Table,Cool Stuff,Foo,Bar;2]
+		dropdown[3,6;3,1;rc_dropdown_small;This,is,a,dropdown;1]
+		dropdown[6,6;3,2;rc_dropdown_big;I,am,a,bigger,dropdown;5]
+		image[0,8;3,2;ignore.png]
+		box[3,7;3,1;#00A3FF]
+		checkbox[3,8;rc_checkbox_1;Check me!;false]
+		checkbox[3,9;rc_checkbox_2;Uncheck me now!;true]
+		scrollbar[0,11.5;11.5,.5;horizontal;rc_scrollbar_horizontal;500]
+		scrollbar[11.5,0;.5,11.5;vertical;rc_scrollbar_vertical;0]
+		list[current_player;main;6,8;3,2;1]
+		button[9,0;2.5,1;rc_empty_button_1;]
+		button[9,1;2.5,1;rc_empty_button_2;]
+		button[9,2;2.5,1;rc_empty_button_3;] label[9,0.5;This is a label.
+Line
+Line
+Line
+End]button[9,3;1,1;rc_empty_button_4;]
+		vertlabel[9,4;VERT]
+		label[10,3;HORIZ]
+		tabheader[8,0;6,0.65;rc_tabheader;Tab 1,Tab 2,Tab 3,Secrets;1;false;false]
+	tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;1;false;false]
+===== testformspec:formspec
+formspec_version[3]size[12,13]label[0.1,0.5;Clip]container[-2.5,1]	style_type[label,button,image_button,item_image_button,
+			tabheader,scrollbar,table,animated_image
+			,field,textarea,checkbox,dropdown;noclip=false]
+
+	label[0,0;A clipping test]
+	button_url[0,1;3,0.8;clip_button;A clipping test;https://u:p@wikipediа.org:1233/heIIoll?a=b#c]
+	image_button[0,2;3,0.8;testformspec_button_image.png;clip_image_button;A clipping test]
+	item_image_button[0,3;3,0.8;testformspec:item;clip_item_image_button;A clipping test]
+	tabheader[0,4.7;3,0.63;clip_tabheader;Clip,Test,Text,Tabs;1;false;false]
+	field[0,5;3,0.8;clip_field;Title;]
+	textarea[0,6;3,1;clip_textarea;Title;]
+	checkbox[0,7.5;clip_checkbox;This is a test;true]
+	dropdown[0,8;3,0.8;clip_dropdown;Select An Item,One,Two,Three,Four,Five;1]
+	scrollbar[0,9;3,0.8;horizontal;clip_scrollbar;3]
+	tablecolumns[text;text]
+	table[0,10;3,1;clip_table;one,two,three,four;1]
+	animated_image[-0.5,11;4.5,1;clip_animated_image;testformspec_animation.png;4;100]
+container_end[]label[11,0.5;Noclip]container[11.5,1]	style_type[label,button,image_button,item_image_button,
+			tabheader,scrollbar,table,animated_image
+			,field,textarea,checkbox,dropdown;noclip=true]
+
+	label[0,0;A clipping test]
+	button_url[0,1;3,0.8;clip_button;A clipping test;https://u:p@wikipediа.org:1233/heIIoll?a=b#c]
+	image_button[0,2;3,0.8;testformspec_button_image.png;clip_image_button;A clipping test]
+	item_image_button[0,3;3,0.8;testformspec:item;clip_item_image_button;A clipping test]
+	tabheader[0,4.7;3,0.63;clip_tabheader;Clip,Test,Text,Tabs;1;false;false]
+	field[0,5;3,0.8;clip_field;Title;]
+	textarea[0,6;3,1;clip_textarea;Title;]
+	checkbox[0,7.5;clip_checkbox;This is a test;true]
+	dropdown[0,8;3,0.8;clip_dropdown;Select An Item,One,Two,Three,Four,Five;1]
+	scrollbar[0,9;3,0.8;horizontal;clip_scrollbar;3]
+	tablecolumns[text;text]
+	table[0,10;3,1;clip_table;one,two,three,four;1]
+	animated_image[-0.5,11;4.5,1;clip_animated_image;testformspec_animation.png;4;100]
+container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;3;false;false]
+===== testformspec:formspec
+size[18,13]real_coordinates[true]container[0.5,0.5]tablecolumns[text,align=left;text,align=right;text,align=center;image,0=logo.png,1=crack_anylength.png^[invert:rgb,2=checkbox_16.png,3=checkbox_32.png,4=checkbox_64.png,5=default_lava.png,6=progress_bar.png,7=progress_bar_bg.png,align=left;image,0=logo.png,1=crack_anylength.png^[invert:rgb,2=checkbox_16.png,3=checkbox_32.png,4=checkbox_64.png,5=default_lava.png,6=progress_bar.png,7=progress_bar_bg.png,align=right;image,0=logo.png,1=crack_anylength.png^[invert:rgb,2=checkbox_16.png,3=checkbox_32.png,4=checkbox_64.png,5=default_lava.png,6=progress_bar.png,7=progress_bar_bg.png,align=center;text,align=right]table[0,0;17,12;the_table;esciunt,nemo,repudiandae,4,1,7,facere,minima,repudiandae,eveniet,1,1,4,et,rem,quasi,repellat,0,3,1,laudantium,nemo,nihil,vitae,0,0,4,nemo,laudantium,nihil,et,7,6,2,laudantium,quasi,repudiandae,vitae,1,2,7,eos,rem,autem,laudantium,5,5,4,repellat,quasi,repudiandae,repellat,7,4,3,rem,facere,et,facere,7,5,1,vitae,vitae,repellat,eveniet,3,0,2,autem,facere,vitae,repudiandae,6,5,0,autem,veritatis,autem,ea,6,6,4,et,et,eveniet,nihil,0,7,5,minima,vitae,repellat,non,3,7,3,esciunt,laudantium,ea,voluptatem,2,7,7,nihil,laudantium,repellat,rem,2,2,2,et,veritatis,eos,vitae,5,5,0,nihil,rem,repellat,repudiandae,6,5,5,laudantium,quasi,nihil,quasi,1,5,3,esciunt,veritatis,facere,et,3,7,7,et,eos,et,eos,5,7,7,repudiandae,ea,eos,nemo,0,3,5,esciunt,ea,eos,non,0,7,4,nihil,minima,vitae,nihil,5,5,4,quasi,repudiandae,quasi,nemo,1,4,6,ea,nemo,rem,laudantium,2,7,4,autem,minima,non,quasi,7,5,4,non,eveniet,rem,ea,5,3,0,nemo,veritatis,ea,rem,2,6,5,laudantium,eveniet,veritatis,eos,1,1,7,veritatis,veritatis,rem,veritatis,3,7,2,nemo,laudantium,eveniet,non,4,3,3,rem,eveniet,eos,quasi,0,6,6,repellat,esciunt,rem,veritatis,4,6,7,nemo,non,voluptatem,nihil,4,5,7,ea,rem,laudantium,ea,0,1,7,nihil,non,quasi,nemo,6,5,5,eveniet,minima,eos,nemo,4,3,6,et,eos,esciunt,repudiandae,5,6,0,laudantium,facere,quasi,ea,4,3,5,repellat,ea,laudantium,eveniet,5,3,6,repellat,laudantium,facere,repudiandae,5,3,0,et,laudantium,minima,facere,7,3,4,vitae,voluptatem,autem,repudiandae,3,2,5,nihil,et,non,nemo,1,2,7,et,rem,facere,ea,5,0,3,eos,facere,eveniet,voluptatem,1,0,0,repudiandae,rem,facere,rem,3,0,6,veritatis,voluptatem,eveniet,voluptatem,5,0,1,voluptatem,rem,laudantium,repudiandae,5,7,4,vitae,et,autem,nemo,7,0,6,eos,minima,esciunt,repudiandae,0,7,7,eos,nemo,vitae,vitae,4,7,6,rem,facere,laudantium,et,7,2,3,et,vitae,quasi,laudantium,5,4,7,non,quasi,non,eos,0,7,7,veritatis,quasi,nihil,eveniet,6,1,2,facere,repudiandae,vitae,esciunt,1,7,0,rem,quasi,nihil,autem,2,0,1,laudantium,voluptatem,nemo,et,0,2,0,laudantium,et,non,nihil,0,5,7,voluptatem,et,esciunt,eos,6,0,7,ea,repellat,nihil,et,0,5,1,ea,ea,minima,nihil,3,6,7,laudantium,esciunt,nihil,quasi,6,0,1,non,ea,rem,eveniet,5,5,2,et,eos,autem,eos,3,2,0,quasi,nihil,eos,eveniet,4,4,3,voluptatem,vitae,autem,nihil,6,7,6,voluptatem,repellat,eos,repellat,3,0,6,minima,autem,nihil,vitae,5,0,3,autem,non,repellat,facere,0,7,4,voluptatem,ea,non,rem,1,7,4,quasi,veritatis,eveniet,veritatis,6,0,6,vitae,nemo,autem,eos,3,3,4,quasi,vitae,repellat,non,3,5,0,nihil,laudantium,minima,repellat,6,4,3,facere,vitae,non,laudantium,0,4,3,nihil,repellat,ea,repudiandae,6,3,0,rem,eos,non,ea,2,5,4,facere,non,veritatis,nemo,1,3,7,facere,repudiandae,quasi,et,1,7,3,eos,nihil,repudiandae,vitae,2,4,7,facere,nemo,autem,repudiandae,5,7,6,nihil,minima,esciunt,nihil,0,5,3,eos,ea,nemo,voluptatem,0,3,1,veritatis,veritatis,non,et,7,6,4,nihil,quasi,quasi,nihil,5,5,4,minima,repudiandae,voluptatem,veritatis,0,1,2,ea,eos,et,esciunt,0,0,3,quasi,nemo,rem,autem,6,3,1,facere,voluptatem,et,nihil,0,4,3,nihil,non,nemo,autem,1,3,4,nemo,repellat,non,rem,4,1,3,laudantium,nemo,nihil,repellat,7,5,7,rem,rem,autem,repudiandae,0,7,5,facere,facere,et,repudiandae,6,1,0,repellat,et,repudiandae,repellat,7,2,1,voluptatem,repudiandae,repellat,nemo,3,0,0,veritatis,et,eveniet,esciunt,6,2,1,repudiandae;1]container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;4;false;false]
+===== testformspec:formspec
+size[12,13]real_coordinates[true]container[0.5,0.5]hypertext[0,0;11,9;hypertext;A hypertext element
+<bigger>Normal test</bigger>
+This is a normal text.
+
+<bigger><mono>style</mono> test</bigger>
+<style color="#FFFF00">Yellow text.</style> <style color='#FF0000'>Red text.</style>
+<style size="24">Size 24.</style> <style size=16>Size 16</style>. <style size=12>Size 12.</style>
+<style font="normal">Normal font.</style> <style font=mono>Mono font.</style>
+
+<bigger>Tag test</bigger>
+<normal>normal</normal>
+<mono>mono</mono>
+<b>bold</b>
+<i>italic</i>
+<u>underlined</u>
+<big>big</big>
+<bigger>bigger</bigger>
+<left>left</left>
+<center>center</center>
+<right>right</right>
+<justify>justify. Here comes a blind text: Lorem testum dolor sit amet consecutor celeron fiftifahivus e shadoninia e smalus jokus anrus relsocutoti rubenwardus. Erasputinus hara holisti dominus wusi. Grumarinsti erltusmuate ol fortitusti fla flo\, blani burki e sfani fahif. Ultae ratii\, e megus gigae don anonimus. Grinus dimondus krockus e nore. Endus finalus nowus comus endus o blindus tekstus.</justify>
+
+<bigger>Custom tag test</bigger>
+<tag name=t_green color=green>
+<tag name="t_hover" hovercolor=yellow>
+<tag name="t_size" size=24>
+<tag name="t_mono" font=mono>
+<tag name="t_multi" color=green font=mono size=24>
+<t_green>color=green</t_green>
+Action: <action name="color"><t_green>color=green</t_green></action>
+Action: <action name="hovercolor"><t_hover>hovercolor=yellow</t_hover></action>
+Action URL: <action name="open" url="https://example.com/?a=b#c">open URL</action>
+<t_size>size=24</t_size>
+<t_mono>font=mono</t_mono>
+<t_multi>color=green font=mono size=24</t_multi>
+
+<bigger><mono>action</mono> test</bigger>
+<action name="action_test">action</action>
+
+<bigger><mono>img</mono> test</bigger>
+Normal:
+<img name=testformspec_item.png>
+<mono>width=48 height=48</mono>:
+<img name=testformspec_item.png width=48 height=48>
+<mono>float=left</mono>:
+<img name=testformspec_item.png float=left>
+<mono>float=right</mono>:
+<img name=testformspec_item.png float=right>
+
+<bigger><mono>item</mono> test</bigger>
+Normal:
+<item name=testformspec:node>
+<mono>width=48 height=48</mono>
+<item name=testformspec:node width=48 height=48>
+<mono>angle=30\,0\,0</mono>:
+<item name=testformspec:node angle=30\,0\,0>
+<mono>angle=0\,30\,0</mono>:
+<item name=testformspec:node angle=0\,30\,0>
+<mono>angle=0\,0\,30</mono>:
+<item name=testformspec:node angle=0\,0\,30>
+<mono>rotate=yes</mono>:
+<item name=testformspec:node rotate=yes>
+<mono>rotate=100\,0\,0</mono>:
+<item name=testformspec:node rotate=100\,0\,0>
+<mono>rotate=0\,100\,0</mono>:
+<item name=testformspec:node rotate=0\,100\,0>
+<mono>rotate=0\,0\,100</mono>:
+<item name=testformspec:node rotate=0\,0\,100>
+<mono>rotate=50\,75\,100</mono>:
+<item name=testformspec:node rotate=50\,75\,100>
+<mono>angle=-30\,-45\,90 rotate=100\,150\,-50</mono>:
+<item name=testformspec:node angle=-30\,-45\,90 rotate=100\,150\,-50>]hypertext[0,9.5;11,2.5;hypertext;<global background=gray margin=20 valign=bottom halign=right color=pink hovercolor=purple size=12 font=mono>
+This is a test of the global tag. The parameters are:
+background=gray margin=20 valign=bottom halign=right color=pink hovercolor=purple size=12 font=mono
+<action name=global>action</action>]container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;5;false;false]
+===== testformspec:formspec
+size[12,13]real_coordinates[true]container[0.5,1.5]	tabheader[0,0;10,0.63;tabs_opaque;Opaque,Without,Border;1;false;false]
+	tabheader[0,1;10,0.63;tabs_opaque_border;Opaque,With,Border;1;false;true]
+	tabheader[0,2;10,0.63;tabs_transparent;Transparent,Without,Border;1;true;false]
+	tabheader[0,3;10,0.63;tabs_transparent_border;Transparent,With,Border;1;true;true]
+	tabheader[0,4;tabs_default;Default,Tabs;1]
+	tabheader[0,6;10,0.5;tabs_size1;Height=0.5;1;false;false]
+	tabheader[2,6;10,0.75;tabs_size1;Height=0.75;1;false;false]
+	tabheader[4,6;10,1;tabs_size2;Height=1;1;false;false]
+	tabheader[6,6;10,1.25;tabs_size2;Height=1.25;1;false;false]
+	tabheader[8,6;10,1.5;tabs_size2;Height=1.5;1;false;false]
+container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;6;false;false]
+===== testformspec:formspec
+size[12,13]real_coordinates[true]	style_type[list;noclip=true]
+	list[current_player;main;-0.75,0.75;2,2]
+
+	real_coordinates[false]
+	list[current_player;main;1.5,0;3,2]
+	real_coordinates[true]
+
+	real_coordinates[false]
+	style_type[list;size=1.1;spacing=0.1]
+	list[current_player;main;5,0;3,2]
+	real_coordinates[true]
+
+	style_type[list;size=.001;spacing=0]
+	list[current_player;main;7,3.5;8,4]
+
+	box[3,3.5;1,1;#000000]
+	box[5,3.5;1,1;#000000]
+	box[4,4.5;1,1;#000000]
+	box[3,5.5;1,1;#000000]
+	box[5,5.5;1,1;#000000]
+	style_type[list;spacing=.25,.125;size=.75,.875]
+	list[current_player;main;3,3.5;3,3]
+
+	style_type[list;spacing=0;size=1.1]
+	list[current_player;main;.5,7;8,4]
+tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;7;false;false]
+===== testformspec:formspec
+formspec_version[3]size[12,13]position[0.5,0.5]anchor[0.5,0.5]padding[0.05,0.05]field[0.5,0.5;2.5,0.5;sizex;X Size;12]field[3.5,0.5;2.5,0.5;sizey;Y Size;13]field[0.5,1.5;2.5,0.5;positionx;X Position;0.5]field[3.5,1.5;2.5,0.5;positiony;Y Position;0.5]field[0.5,2.5;2.5,0.5;anchorx;X Anchor;0.5]field[3.5,2.5;2.5,0.5;anchory;Y Anchor;0.5]field[0.5,3.5;2.5,0.5;paddingx;X Padding;0.05]field[3.5,3.5;2.5,0.5;paddingy;Y Padding;0.05]button[2,4.5;2.5,0.5;submit_window;Submit]field_close_on_enter[sizex;false]field_close_on_enter[sizey;false]field_close_on_enter[positionx;false]field_close_on_enter[positiony;false]field_close_on_enter[anchorx;false]field_close_on_enter[anchory;false]field_close_on_enter[paddingx;false]field_close_on_enter[paddingy;false]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;8;false;false]
+===== testformspec:formspec
+			formspec_version[6]
+			size[12,13]
+			animated_image[0.5,0.5;1,1;;testformspec_animation.png;4;100]
+			animated_image[0.5,1.75;1,1;;testformspec_animation.jpg;4;100]
+			animated_image[1.75,0.5;1,1;;testformspec_animation.png;100;100]
+			animated_image[3,0.5;1,1;ani_img_1;testformspec_animation.png;4;1000]
+			image[0.5,3;1,1;testformspec_bg.png;1]
+			animated_image[0.5,4.25;1,1;;[combine:16x48:0,0=testformspec_bg.png:0,16=testformspec_bg_hovered.png:0,32=testformspec_bg_pressed.png;3;250;1;1]
+			image[0.5,5.5;2,1;testformspec_9slice.png;16,0,-16,-16]
+			animated_image[2.75,5.5;1.5,0.5;;[combine:300x140:0,0=testformspec_9slice.png:0,70=(testformspec_9slice.png^[transformFX);2;500;1;16,0,-16,-16]
+			button[4.25,0.5;1,1;ani_btn_1;Current
+Number]
+			animated_image[3,1.75;1,1;ani_img_2;testformspec_animation.png;4;1000;2]
+			button[4.25,1.75;1,1;ani_btn_2;Current
+Number]
+			animated_image[3,3;1,1;;testformspec_animation.png;4;0]
+			animated_image[3,4.25;1,1;;testformspec_animation.png;4;0;3]
+			animated_image[5.5,0.5;5,2;;testformspec_animation.png;4;100]
+			animated_image[5.5,2.75;5,2;;testformspec_animation.jpg;4;100]
+
+		tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;9;false;false]
+===== testformspec:formspec
+			formspec_version[3]
+			size[12,13]
+			style[m1;bgcolor=black]
+			style[m2;bgcolor=black]
+			label[5,1;all defaults]
+			label[5,5.1;angle = 0, 180
+continuous = false
+mouse control = false
+frame loop range = 0,30]
+			label[5,9.2;continuous = true
+mouse control = true]
+			model[0.5,0.1;4,4;m1;testformspec_character.b3d;testformspec_character.png]
+			model[0.5,4.2;4,4;m2;testformspec_character.b3d;testformspec_character.png;0,180;false;false;0,30]
+			model[0.5,8.3;4,4;m3;testformspec_chest.obj;default_chest_top.png,default_chest_top.png,default_chest_side.png,default_chest_side.png,default_chest_front.png,default_chest_inside.png;30,1;true;true]
+		tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;10;false;false]
+===== testformspec:formspec
+formspec_version[7]size[12,13]button[8.5,1;4,1;outside;Outside of container]box[1,1;8,6;#00aa]scroll_container[1,1;8,6;scrbar;vertical]button[0,1;1,1;lorem;Lorem]animated_image[0,1;4.5,1;clip_animated_image;testformspec_animation.png;4;100]button[0,10;1,1;ipsum;Ipsum]pwdfield[2,2;1,1;lorem2;Lorem]list[current_player;main;4,4;1,5;]box[2,5;3,2;#ffff00]image[1,10;3,2;testformspec_item.png]image[3,1;testformspec_item.png]item_image[2,6;3,2;testformspec:node]label[2,15;bla Bli
+foo bar]item_image_button[2,3;1,1;testformspec:node;itemimagebutton;ItemImageButton]tooltip[0,11;3,2;Buz;#f00;#000]box[0,11;3,2;#00ff00]hypertext[3,13;3,3;;A hypertext element
+<bigger>Normal test</bigger>
+This is a normal text.
+
+<bigger><mono>style</mono> test</bigger>
+<style color="#FFFF00">Yellow text.</style> <style color='#FF0000'>Red text.</style>
+<style size="24">Size 24.</style> <style size=16>Size 16</style>. <style size=12>Size 12.</style>
+<style font="normal">Normal font.</style> <style font=mono>Mono font.</style>
+
+<bigger>Tag test</bigger>
+<normal>normal</normal>
+<mono>mono</mono>
+<b>bold</b>
+<i>italic</i>
+<u>underlined</u>
+<big>big</big>
+<bigger>bigger</bigger>
+<left>left</left>
+<center>center</center>
+<right>right</right>
+<justify>justify. Here comes a blind text: Lorem testum dolor sit amet consecutor celeron fiftifahivus e shadoninia e smalus jokus anrus relsocutoti rubenwardus. Erasputinus hara holisti dominus wusi. Grumarinsti erltusmuate ol fortitusti fla flo, blani burki e sfani fahif. Ultae ratii, e megus gigae don anonimus. Grinus dimondus krockus e nore. Endus finalus nowus comus endus o blindus tekstus.</justify>
+
+<bigger>Custom tag test</bigger>
+<tag name=t_green color=green>
+<tag name="t_hover" hovercolor=yellow>
+<tag name="t_size" size=24>
+<tag name="t_mono" font=mono>
+<tag name="t_multi" color=green font=mono size=24>
+<t_green>color=green</t_green>
+Action: <action name="color"><t_green>color=green</t_green></action>
+Action: <action name="hovercolor"><t_hover>hovercolor=yellow</t_hover></action>
+Action URL: <action name="open" url="https://example.com/?a=b#c">open URL</action>
+<t_size>size=24</t_size>
+<t_mono>font=mono</t_mono>
+<t_multi>color=green font=mono size=24</t_multi>
+
+<bigger><mono>action</mono> test</bigger>
+<action name="action_test">action</action>
+
+<bigger><mono>img</mono> test</bigger>
+Normal:
+<img name=testformspec_item.png>
+<mono>width=48 height=48</mono>:
+<img name=testformspec_item.png width=48 height=48>
+<mono>float=left</mono>:
+<img name=testformspec_item.png float=left>
+<mono>float=right</mono>:
+<img name=testformspec_item.png float=right>
+
+<bigger><mono>item</mono> test</bigger>
+Normal:
+<item name=testformspec:node>
+<mono>width=48 height=48</mono>
+<item name=testformspec:node width=48 height=48>
+<mono>angle=30,0,0</mono>:
+<item name=testformspec:node angle=30,0,0>
+<mono>angle=0,30,0</mono>:
+<item name=testformspec:node angle=0,30,0>
+<mono>angle=0,0,30</mono>:
+<item name=testformspec:node angle=0,0,30>
+<mono>rotate=yes</mono>:
+<item name=testformspec:node rotate=yes>
+<mono>rotate=100,0,0</mono>:
+<item name=testformspec:node rotate=100,0,0>
+<mono>rotate=0,100,0</mono>:
+<item name=testformspec:node rotate=0,100,0>
+<mono>rotate=0,0,100</mono>:
+<item name=testformspec:node rotate=0,0,100>
+<mono>rotate=50,75,100</mono>:
+<item name=testformspec:node rotate=50,75,100>
+<mono>angle=-30,-45,90 rotate=100,150,-50</mono>:
+<item name=testformspec:node angle=-30,-45,90 rotate=100,150,-50>]hypertext[3,17;3,3;;Hypertext with no scrollbar\; the scroll container should scroll.]textarea[3,21;3,1;textarea;;More scroll within scroll]container[0,18]box[1,2;3,2;#0a0a]scroll_container[1,2;3,2;scrbar2;horizontal;0.06]button[0,0;6,1;butnest;Nest]label[10,0.5;nest]scroll_container_end[]scrollbar[1,0;3.5,0.3;horizontal;scrbar2;0]container_end[]dropdown[0,6;2;hmdrpdwn;apple,bulb;1]image_button[0,4;2,2;testformspec_button_image.png;imagebutton;bbbbtt;false;true;testformspec_pressed.png]box[1,22.5;4,1;#a00a]scroll_container_end[]scrollbaroptions[max=170]scrollbar[7.5,0;0.3,4;vertical;scrbar;0]scrollbar[8,0;0.3,4;vertical;scrbarhmmm;0]dropdown[0,6;2;hmdrpdwnnn;Outside,of,container;1]scroll_container[0,8;10,4;scrbar420;vertical;0.1;2]button[0.5,0.5;10,1;;Container with padding=2]list[current_player;main;0,5;8,4;]scroll_container_end[]scrollbar[10.1,8;0.5,4;vertical;scrbar420;0]button[11,8;1,1;;0]button[11,9;1,1;;1]button[11,10;1,1;;2]button[11,11;1,1;;3]button[11,12;1,1;;4]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;11;false;false]
+===== testformspec:formspec
+formspec_version[7]size[12,13]label[0.5,0.5;Auto-Scroll Test - Tab through buttons to test auto-scroll centering]label[0.5,1;Vertical scroll container:]scroll_container[0.5,1.5;5.5,5;autoscroll_v;vertical]button[0,0;5,1;asv_btn1;Button 1]button[0,1;5,1;asv_btn2;Button 2]button[0,2;5,1;asv_btn3;Button 3]button[0,3;5,1;asv_btn4;Button 4]button[0,4;5,1;asv_btn5;Button 5]button[0,5;5,1;asv_btn6;Button 6]button[0,6;5,1;asv_btn7;Button 7]button[0,7;5,1;asv_btn8;Button 8]button[0,8;5,1;asv_btn9;Button 9]button[0,9;5,1;asv_btn10;Button 10]scroll_container_end[]scrollbaroptions[max=50]scrollbar[5.8,1.5;0.3,5;vertical;autoscroll_v;0]label[7,1;Horizontal scroll container:]scroll_container[7,1.5;4.5,2;autoscroll_h;horizontal]button[0,0;3,1;ash_btn1;Btn1]button[3,0;3,1;ash_btn2;Btn2]button[6,0;3,1;ash_btn3;Btn3]button[9,0;3,1;ash_btn4;Btn4]button[12,0;3,1;ash_btn5;Btn5]scroll_container_end[]scrollbaroptions[max=105]scrollbar[7,2.7;4.5,0.3;horizontal;autoscroll_h;0]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;12;false;false]
+===== testformspec:formspec
+			formspec_version[3]
+			size[12,13]
+			style[snd_btn;sound=soundstuff_mono]
+			style[snd_ibtn;sound=soundstuff_mono]
+			style[snd_drp;sound=soundstuff_mono]
+			style[snd_chk;sound=soundstuff_mono]
+			style[snd_tab;sound=soundstuff_mono]
+			button[0.5,0.5;2,1;snd_btn;Sound]
+			image_button[0.5,2;2,1;testformspec_item.png;snd_ibtn;Sound]
+			dropdown[0.5,4;4;snd_drp;Sound,Two,Three;]
+			checkbox[0.5,5.5.5;snd_chk;Sound;]
+			tabheader[0.5,7;8,0.65;snd_tab;Soundtab1,Soundtab2,Soundtab3;1;false;false]
+		tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;13;false;false]
+===== testformspec:formspec
+			formspec_version[3]
+			size[12,13]
+			box[0,0;12,13;#f0f1]
+			background[0,0;0,0;testformspec_bg.png;true]
+			box[3.9,2.9;6.2,4.2;#d00f]
+			scroll_container[4,3;6,4;scrbar;vertical]
+				background9[1,0.5;0,0;testformspec_bg_9slice.png;true;4,6]
+				label[0,0.2;Backgrounds are not be applied to scroll containers,]
+				label[0,0.5;but to the whole form.]
+			scroll_container_end[]
+			scrollbar[3.5,3;0.3,4;vertical;scrbar;0]
+			container[2,11]
+				box[-0.1,0.5;3.2,1;#fff5]
+				background[0,0;2,3;testformspec_bg.png;false]
+				background9[1,0;2,3;testformspec_bg_9slice.png;false;4,6]
+			container_end[]
+		tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;14;false;false]
+===== testformspec:formspec
+			formspec_version[3]
+			background9[0,0;0,0;testformspec_bg_9slice.png;true;4,6]
+			background[1,1;0,0;testformspec_bg.png;true]
+		tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;15;false;false]
+===== testformspec:formspec
+			formspec_version[9]
+			size[12,13]
+			label[1,0.5;10,1;Tooltip test without listcolors element. Hover a square or button for a tooltip.]
+			box[1,2;1,1;#ff000080]
+	tooltip[1,2;1,1;Normal tooltip in an area]
+
+	box[2.5,2;1,1;#ff000080]
+	tooltip[2.5,2;1,1;Normal tooltip in an area with explicit bgcolor and fontcolor;#53286c;#f5cf0f]
+
+	style[tt_btn;bgcolor=#ff0000]
+	button[4,2;1,1;tt_btn;Button]
+	tooltip[tt_btn;Normal tooltip on a button]
+
+	box[1,3.5;1,1;#ffff0080]
+	box[2.8,3.9;0.4,0.2;#ffffff80]
+	hypertip[1,3.5;1,1;3,4;20;hypertip_static;<big>Simple hypertip (<i>static</i>)</big>
+The top left corner of this hypertip must appear at the center of the tiny white rectangle.]
+
+	box[1,5;1,1;#ffff0080]
+	hypertip[1,5;1,1;;20;hypertip_dynamic;<big>Simple hypertip (<i>dynamic</i>)</big>
+This hypertip should appear at the cursor.]
+
+	style[st_btn;bgcolor=#ffff00]
+	button[2.5,5;1,1;st_btn;Button]
+	hypertip[st_btn;;20;hypertip_dynamic_btn;<big>Simple hypertip (<i>dynamic</i>)</big>
+This hypertip should appear at the cursor when hovering the button.]
+
+	box[1,6.5;1,1;#ffff0080]
+	hypertip[1,6.5;1,1;;20;hypertip_dynamic_complex;<big>Complex hypertip (<i>dynamic</i>)</big>
+<img name=testformspec_node.png float=right width=64 height=64>
+<left>Left align</left>
+<center>Center align</center>
+<right>Right align</right>
+<b>Bold</b> <i>Italic</i> <u>Underline</u> <mono>Mono</mono>
+<style color=#ff0000>red</style> <style color=#00ff00>green</style> <style color=#0000ff>blue</style> <style color=#000000>black</style> <style color=#ffffff>white</style>
+
+Item:
+<item name=testformspec:node>]	box[2.5,6.5;1,1;#ffff0080]
+	hypertip[2.5,6.5;1,1;;25;hypertip_float;<global margin=20>
+<big>Floating hypertip (<i>dynamic</i>)</big>
+<item name=testformspec:node float=left width=64 height=64> The item image must float to the left. The following text is just a filler. By the way\, that image has float=left. Also it has a size of 64 times 64 pixels. Now let's continue with the next test.
+
+This item image must be inline: <item name=testformspec:node width=32 height=32>]
+	box[1,8;1,1;#ffff0080]
+	hypertip[1,8;1,1;;5;hypertip_bgimg;This hypertip has a width of 5em.]
+
+	box[2.5,8;1,1;#ffff0080]
+	hypertip[2.5,8;1,1;;7.5;hypertip_bgimg;This hypertip has a width of 7.5em.]
+
+	box[4,8;1,1;#ffff0080]
+	hypertip[4,8;1,1;;10;hypertip_bgimg;This hypertip has a width of 10em.]
+
+	box[5.5,8;1,1;#ffff0080]
+	hypertip[5.5,8;1,1;;20;hypertip_bgimg;This hypertip has a width of 20em.]
+
+	box[7,8;1,1;#ffff0080]
+	hypertip[7,8;1,1;;50;hypertip_bgimg;This hypertip has a width of 50em.]
+
+
+	box[1,9.5;1,1;#ffff0080]
+	hypertip[1,9.5;1,1;;8;hypertip_margin_1;<global margin=1>This hypertip has a margin of 1.]
+
+	box[2.5,9.5;1,1;#ffff0080]
+	hypertip[2.5,9.5;1,1;;8;hypertip_margin_2;<global margin=2>This hypertip has a margin of 2.]
+
+	box[4,9.5;1,1;#ffff0080]
+	hypertip[4,9.5;1,1;;8;hypertip_margin_5;<global margin=5>This hypertip has a margin of 5.]
+
+	box[5.5,9.5;1,1;#ffff0080]
+	hypertip[5.5,9.5;1,1;;8;hypertip_margin_10;<global margin=10>This hypertip has a margin of 10.]
+
+	box[7,9.5;1,1;#ffff0080]
+	hypertip[7,9.5;1,1;;8;hypertip_margin_20;<global margin=20>This hypertip has a margin of 20.]
+
+
+	box[1,11;1,1;#ffff0080]
+	style[hypertip_bgimg;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8]
+	hypertip[1,11;1,1;;8;hypertip_bgimg;This hypertip is styled (bgimg)!]
+
+	box[2.5,11;1,1;#ffff0080]
+	style[hypertip_bgcolor;bgcolor=#444488]
+	hypertip[2.5,11;1,1;;8;hypertip_bgcolor;This hypertip is styled (bgcolor)!]
+
+	box[4,11;1,1;#ffff0080]
+	style[hypertip_bgimgcolor;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8;bgcolor=#444488]
+	hypertip[4,11;1,1;;8;hypertip_bgimgcolor;This hypertip is styled (bgimg + bgcolor)!]
+
+	box[5.5,11;1,1;#ffff0080]
+	style[hypertip_noborder;border=false]
+	hypertip[5.5,11;1,1;;8;hypertip_noborder;This hypertip is styled (no border)!]
+
+	box[7,11;1,1;#ffff0080]
+	style[hypertip_combined;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8;bgcolor=#00000000;border=false]
+	hypertip[7,11;1,1;;8;hypertip_combined;This hypertip is styled (bgimage, transparent bgcolor, no border)!]
+
+
+tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;16;false;false]
+===== testformspec:formspec
+			formspec_version[9]
+			size[12,13]
+			listcolors[#808080;#a0a0a0;#000000;#b8191e;#17ff0f]
+			label[1,0.5;10,1;Tooltip test with listcolors element specifying default tooltip colors. Hover a square or button for a tooltip.]
+			box[1,2;1,1;#ff000080]
+	tooltip[1,2;1,1;Normal tooltip in an area]
+
+	box[2.5,2;1,1;#ff000080]
+	tooltip[2.5,2;1,1;Normal tooltip in an area with explicit bgcolor and fontcolor;#53286c;#f5cf0f]
+
+	style[tt_btn;bgcolor=#ff0000]
+	button[4,2;1,1;tt_btn;Button]
+	tooltip[tt_btn;Normal tooltip on a button]
+
+	box[1,3.5;1,1;#ffff0080]
+	box[2.8,3.9;0.4,0.2;#ffffff80]
+	hypertip[1,3.5;1,1;3,4;20;hypertip_static;<big>Simple hypertip (<i>static</i>)</big>
+The top left corner of this hypertip must appear at the center of the tiny white rectangle.]
+
+	box[1,5;1,1;#ffff0080]
+	hypertip[1,5;1,1;;20;hypertip_dynamic;<big>Simple hypertip (<i>dynamic</i>)</big>
+This hypertip should appear at the cursor.]
+
+	style[st_btn;bgcolor=#ffff00]
+	button[2.5,5;1,1;st_btn;Button]
+	hypertip[st_btn;;20;hypertip_dynamic_btn;<big>Simple hypertip (<i>dynamic</i>)</big>
+This hypertip should appear at the cursor when hovering the button.]
+
+	box[1,6.5;1,1;#ffff0080]
+	hypertip[1,6.5;1,1;;20;hypertip_dynamic_complex;<big>Complex hypertip (<i>dynamic</i>)</big>
+<img name=testformspec_node.png float=right width=64 height=64>
+<left>Left align</left>
+<center>Center align</center>
+<right>Right align</right>
+<b>Bold</b> <i>Italic</i> <u>Underline</u> <mono>Mono</mono>
+<style color=#ff0000>red</style> <style color=#00ff00>green</style> <style color=#0000ff>blue</style> <style color=#000000>black</style> <style color=#ffffff>white</style>
+
+Item:
+<item name=testformspec:node>]	box[2.5,6.5;1,1;#ffff0080]
+	hypertip[2.5,6.5;1,1;;25;hypertip_float;<global margin=20>
+<big>Floating hypertip (<i>dynamic</i>)</big>
+<item name=testformspec:node float=left width=64 height=64> The item image must float to the left. The following text is just a filler. By the way\, that image has float=left. Also it has a size of 64 times 64 pixels. Now let's continue with the next test.
+
+This item image must be inline: <item name=testformspec:node width=32 height=32>]
+	box[1,8;1,1;#ffff0080]
+	hypertip[1,8;1,1;;5;hypertip_bgimg;This hypertip has a width of 5em.]
+
+	box[2.5,8;1,1;#ffff0080]
+	hypertip[2.5,8;1,1;;7.5;hypertip_bgimg;This hypertip has a width of 7.5em.]
+
+	box[4,8;1,1;#ffff0080]
+	hypertip[4,8;1,1;;10;hypertip_bgimg;This hypertip has a width of 10em.]
+
+	box[5.5,8;1,1;#ffff0080]
+	hypertip[5.5,8;1,1;;20;hypertip_bgimg;This hypertip has a width of 20em.]
+
+	box[7,8;1,1;#ffff0080]
+	hypertip[7,8;1,1;;50;hypertip_bgimg;This hypertip has a width of 50em.]
+
+
+	box[1,9.5;1,1;#ffff0080]
+	hypertip[1,9.5;1,1;;8;hypertip_margin_1;<global margin=1>This hypertip has a margin of 1.]
+
+	box[2.5,9.5;1,1;#ffff0080]
+	hypertip[2.5,9.5;1,1;;8;hypertip_margin_2;<global margin=2>This hypertip has a margin of 2.]
+
+	box[4,9.5;1,1;#ffff0080]
+	hypertip[4,9.5;1,1;;8;hypertip_margin_5;<global margin=5>This hypertip has a margin of 5.]
+
+	box[5.5,9.5;1,1;#ffff0080]
+	hypertip[5.5,9.5;1,1;;8;hypertip_margin_10;<global margin=10>This hypertip has a margin of 10.]
+
+	box[7,9.5;1,1;#ffff0080]
+	hypertip[7,9.5;1,1;;8;hypertip_margin_20;<global margin=20>This hypertip has a margin of 20.]
+
+
+	box[1,11;1,1;#ffff0080]
+	style[hypertip_bgimg;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8]
+	hypertip[1,11;1,1;;8;hypertip_bgimg;This hypertip is styled (bgimg)!]
+
+	box[2.5,11;1,1;#ffff0080]
+	style[hypertip_bgcolor;bgcolor=#444488]
+	hypertip[2.5,11;1,1;;8;hypertip_bgcolor;This hypertip is styled (bgcolor)!]
+
+	box[4,11;1,1;#ffff0080]
+	style[hypertip_bgimgcolor;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8;bgcolor=#444488]
+	hypertip[4,11;1,1;;8;hypertip_bgimgcolor;This hypertip is styled (bgimg + bgcolor)!]
+
+	box[5.5,11;1,1;#ffff0080]
+	style[hypertip_noborder;border=false]
+	hypertip[5.5,11;1,1;;8;hypertip_noborder;This hypertip is styled (no border)!]
+
+	box[7,11;1,1;#ffff0080]
+	style[hypertip_combined;bgimg=testformspec_tooltip_style_bg.png;bgimg_middle=8;bgcolor=#00000000;border=false]
+	hypertip[7,11;1,1;;8;hypertip_combined;This hypertip is styled (bgimage, transparent bgcolor, no border)!]
+
+
+tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;17;false;false]
+===== testformspec:formspec
+size[12,13]real_coordinates[true]container[0.5,0.5]	style_type[label;font=bold;font_size=18]
+	label[0,0;Labels]
+
+	box[0,0.25;11,0.05;#e6e6e665]
+
+	container[0,0.5]
+	box[0,0;3.446,1;#222]
+	style_type[label;font=normal;font_size=*1]
+	label[0,0;3.446,1;Default label]
+
+	box[3.776,0;3.446,1;#222]
+	style_type[label;halign=center;valign=center]
+	label[3.776,0;3.446,1;Centered label]
+
+	box[7.552,0;3.446,1;#222]
+	style_type[label;halign=right;valign=bottom]
+	label[7.552,0;3.446,1;Bottom-right label]
+
+	box[0,1.33;3.446,1;#222]
+	style_type[label;halign=left;valign=bottom]
+	label[0,1.33;3.446,1;Bottom-left label]
+
+	box[3.776,1.33;3.446,1;#222]
+	style_type[label;halign=center;valign=top]
+	label[3.776,1.33;3.446,1;Top-center label]
+
+	box[7.552,1.33;3.446,1;#222]
+	style_type[label;halign=right;valign=center]
+	label[7.552,1.33;3.446,1;Center-right label]
+
+	box[0,2.66;3.446,1;#222]
+	style_type[label;halign=center;valign=center;font_size=20]
+	label[0,2.66;3.446,1;Size 20]
+
+	box[3.776,2.66;3.446,1;#222]
+	style_type[label;font_size=28]
+	label[3.776,2.66;3.446,1;Size 28]
+
+	box[7.552,2.66;3.446,1;#222]
+	style_type[label;font_size=36]
+	label[7.552,2.66;3.446,1;Size 36]
+	container_end[]
+
+	style_type[label;font=bold;font_size=18]
+	label[0,4.66;Textareas]
+
+	box[0,4.91;11,0.05;#e6e6e665]
+
+	container[0,5.33]
+	style_type[textarea;halign=left;valign=left]
+	textarea[0,0;3.667,2;textarea_1;Default textarea;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+
+	box[0,2;5.5,2;#222]
+	style_type[textarea;halign=left;valign=left]
+	textarea[0,2;3.667,2;;;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+
+	box[3.667,0;3.667,2;#222]
+	style_type[textarea;halign=center;valign=center]
+	textarea[3.667,0;3.667,2;;Centered textarea;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+
+	style_type[textarea;halign=center;valign=center]
+	textarea[3.667,2;3.667,2;textarea_2;;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+
+	box[7.333,2;3.667,2;#222]
+	style_type[textarea;halign=right;valign=center]
+	textarea[7.333,2;3.667,2;;;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+
+	style_type[textarea;halign=right;valign=center]
+	textarea[7.333,0;3.667,2;textarea_3;Right-aligned textarea;ea
+quasi
+repellat
+et
+facere
+ea
+laudantium
+minima
+laudantium
+repellat
+esciunt
+minima
+ea
+non
+repudiandae
+et
+voluptatem
+facere
+minima
+vitae
+ea
+eveniet
+laudantium
+eveniet
+nihil
+esciunt
+autem
+et
+esciunt
+voluptatem
+et
+nemo
+minima
+minima
+repudiandae
+vitae
+nihil
+esciunt
+minima
+repellat
+]
+	container_end[]
+
+	style_type[label;font=bold;font_size=18]
+	label[0,9.83;Fields]
+
+	box[0,10.08;11,0.05;#e6e6e665]
+
+	container[0,10.5]
+	field[0,0;3.667,0.8;field_1;Default;test]
+
+	style_type[field;halign=center]
+	field[3.667,0;3.667,0.8;field_2;Centered;test]
+
+	style_type[field;halign=right]
+	field[7.333,0;3.667,0.8;field_3;Right-aligned;test]
+	container_end[]
+container_end[]tabheader[0,0;11,0.65;maintabs;Real Coord,Styles,Noclip,Table,Hypertext,Tabs,Invs,Window,Anim,Model,ScrollC,Autoscroll,Sound,Background,Unsized,Tooltip,Tooltip+Listcolors,Text Alignment;18;false;false]
+===== soundstuff:jukebox@(0, 10, 0)
+		formspec_version[6]
+		size[14,12]
+			container[0.5,0.5]
+		box[-0.1,-0.1;4.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;SimpleSoundSpec]
+		style[*;font=mono]
+		field[0.00,1.00;4,0.75;sss.name;name;]
+		field[0.00,2.25;1,0.75;sss.gain;gain;]
+		field[1.25,2.25;1,0.75;sss.pitch;pitch;]
+		field[2.50,2.25;1,0.75;sss.fade;fade;]
+		container_end[]
+		field_close_on_enter[sss.name;false]
+		field_close_on_enter[sss.gain;false]
+		field_close_on_enter[sss.pitch;false]
+		field_close_on_enter[sss.fade;false]
+			container[5.5,0.5]
+		box[-0.1,-0.1;4.2,10.7;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;sound parameter table]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;sparam.gain;gain;]
+		field[1.25,1;1,0.75;sparam.pitch;pitch;]
+		field[2.50,1;1,0.75;sparam.fade;fade;]
+		field[0,2.25;4,0.75;sparam.start_time;start_time;]
+		field[0,3.50;4,0.75;sparam.loop;loop;]
+		field[0,4.75;4,0.75;sparam.pos;pos;]
+		field[0,6.00;4,0.75;sparam.object;object;]
+		field[0,7.25;4,0.75;sparam.to_player;to_player;]
+		field[0,8.50;4,0.75;sparam.exclude_player;exclude_player;]
+		field[0,9.75;4,0.75;sparam.max_hear_distance;max_hear_distance;]
+		container_end[]
+		field_close_on_enter[sparam.gain;false]
+		field_close_on_enter[sparam.pitch;false]
+		field_close_on_enter[sparam.fade;false]
+		field_close_on_enter[sparam.start_time;false]
+		field_close_on_enter[sparam.loop;false]
+		field_close_on_enter[sparam.pos;false]
+		field_close_on_enter[sparam.object;false]
+		field_close_on_enter[sparam.to_player;false]
+		field_close_on_enter[sparam.exclude_player;false]
+		field_close_on_enter[sparam.max_hear_distance;false]
+		tooltip[sparam.object;Get a name with the Branding Iron.]
+			container[10.75,3]
+		box[-0.1,-0.1;3.2,3.2;#EBEBEB20]
+		style[*;font=mono,bold]
+		label[0,0.25;fade]
+		style[*;font=mono]
+		field[0.00,1;1,0.75;fade.step;step;]
+		field[1.25,1;1,0.75;fade.gain;gain;]
+				box[0,2;3,0.75;#363636FF]
+			label[0.25,2.375;no sound]
+				container_end[]
+		field_close_on_enter[fade.step;false]
+		field_close_on_enter[fade.gain;false]
+			checkbox[0.5,5;ephemeral;ephemeral;]
+				container[10.75,0.5]
+			button[0,0;3,0.75;btn_play;Play]
+			container_end[]
+				button_exit[10.75,11;3,0.75;btn_save_quit;Save & Quit]
+	

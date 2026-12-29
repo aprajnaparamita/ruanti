@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ruanti-audio check</title>
+<pre id="out">running</pre>
+<script type="module">
+  import init, { check, Live } from './web_check.js';
+  const get = async (n) => new Uint8Array(await (await fetch(n)).arrayBuffer());
+  await init();
+  const mono = await get('mono.ogg');
+  const report = (t) => (document.getElementById('out').textContent = t);
+  if (location.hash === '#live') {
+    // Started by the page itself, before any user gesture. The title shows the
+    // number of running voices.
+    const live = new Live(mono);
+    setInterval(() => (document.title = `voices ${live.step()}`), 25);
+  } else {
+    window.result = check(mono, await get('stereo.ogg'),
+      [await get('odd0.ogg'), await get('odd1.ogg'), await get('odd2.ogg')])
+      .then(report)
+      .catch((e) => report(`FAILED ${e}`));
+  }
+</script>

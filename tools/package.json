@@ -1,0 +1,9 @@
+{
+  "name": "ruanti-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev helpers: local Luanti servers and browser screenshots",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

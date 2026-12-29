@@ -1,0 +1,17 @@
+[package]
+name = "ruanti-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+log.workspace = true
+base64 = { version = "0.23", default-features = false, features = ["alloc"] }
+crypto-bigint = { version = "0.7.12", default-features = false, features = ["zeroize"] }
+sha1 = { version = "0.11", default-features = false }
+sha2 = { version = "0.11", default-features = false, features = ["zeroize"] }
+zeroize = "1.9"
+
+[dev-dependencies]
+num-bigint = "0.5"

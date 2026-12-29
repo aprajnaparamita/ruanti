@@ -1,0 +1,15 @@
+[package]
+name = "ruanti-bot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+ruanti-net.workspace = true
+ruanti-proto.workspace = true
+ruanti-sim.workspace = true
+ruanti-game.workspace = true
+ruanti-fx.workspace = true
+glam.workspace = true
+log.workspace = true

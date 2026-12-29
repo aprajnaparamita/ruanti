@@ -1,0 +1,32 @@
+[package]
+name = "ruanti-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# The functions a Web Worker calls. Only the worker's own wasm module is built with `entry`;
+# the page links the crate as a plain library for the shared formats and for meshing on the
+# spot. The two roles can be built one at a time.
+entry = ["entry-mesh", "entry-net"]
+entry-mesh = ["mesher", "dep:wasm-bindgen", "dep:js-sys"]
+entry-net = ["net", "dep:wasm-bindgen", "dep:js-sys"]
+# Meshing of map blocks.
+mesher = ["dep:ruanti-mesh", "dep:ruanti-proto"]
+# The connection to the game server.
+net = ["dep:ruanti-net", "dep:ruanti-proto", "dep:log"]
+
+[dependencies]
+ruanti-types.workspace = true
+ruanti-mesh = { workspace = true, optional = true }
+ruanti-proto = { workspace = true, optional = true }
+ruanti-net = { workspace = true, optional = true }
+glam.workspace = true
+log = { workspace = true, optional = true }
+thiserror.workspace = true
+# Must match the wasm-bindgen CLI that makes the JS glue.
+wasm-bindgen = { version = "=0.2.130", optional = true }
+js-sys = { version = "0.3", optional = true }

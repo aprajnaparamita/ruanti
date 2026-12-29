@@ -1,0 +1,20 @@
+# Installed by deploy/setup.sh, which imports it at the top of /etc/caddy/Caddyfile: Caddy accepts
+# these settings only there. They hold for all sites of this Caddy.
+{
+	servers {
+		# With HTTP/2, 40 connections were enough to hold 10000 downloads and 800 MB of memory. With
+		# HTTP/1.1 each needs a connection of its own, so the limit of open files in
+		# caddy-limits.conf also limits the memory. HTTP/3 would use UDP, like the game.
+		protocols h1
+		max_header_size 16KB
+		# Without these, anybody could hold connections open for as long as they like. A WebSocket
+		# is not cut by them. A download has to be done after `write`: the page takes 4 minutes
+		# at 160 kbit/s.
+		timeouts {
+			read_header 10s
+			read_body 30s
+			write 10m
+			idle 2m
+		}
+	}
+}

@@ -1,0 +1,17 @@
+[package]
+name = "ruanti-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+glam.workspace = true
+thiserror.workspace = true
+log.workspace = true
+miniz_oxide = "0.9.1"
+# "hash" only adds checksum verification, which Luanti's frames do not carry.
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+ruanti-net.workspace = true

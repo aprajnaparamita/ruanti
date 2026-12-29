@@ -1,0 +1,67 @@
+[Unit]
+Description=ruanti: play on Luanti servers from the browser
+After=network-online.target
+Wants=network-online.target
+# Nothing to run before the first deployment.
+ConditionPathExists=/opt/ruanti/current/ruanti-gateway
+
+[Service]
+ExecStart=/opt/ruanti/current/ruanti-gateway --config /etc/ruanti/gateway.toml --serve-dir /opt/ruanti/current/page --state-dir %S/ruanti
+# /var/lib/ruanti: the secret from which web visitors get their addresses. It must survive updates,
+# or bans in the game server would stop working.
+StateDirectory=ruanti
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=2
+# On SIGTERM the gateway tells every page and game server goodbye, which takes up to 4 seconds.
+TimeoutStopSec=10
+
+# The game server on the same machine comes first: if memory runs out, the kernel ends what has the
+# highest score, and a game server without a setting of its own has 0.
+OOMScoreAdjust=500
+MemoryMax=512M
+MemorySwapMax=0
+CPUWeight=20
+IOWeight=20
+Nice=5
+# Threads: one per processor, 16 for files and 16 for looking up names.
+TasksMax=96
+# Up to two sockets for each game connection, and two for each download. Connections that ask for
+# nothing count too, so there is a lot of room.
+LimitNOFILE=8192
+
+# It needs the network and its own files, nothing else.
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+PrivateIPC=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+UMask=0077
+# Debian lists the machine's own name there as 127.0.1.1, which would hide its public address.
+InaccessiblePaths=-/etc/hosts
+
+[Install]
+WantedBy=multi-user.target

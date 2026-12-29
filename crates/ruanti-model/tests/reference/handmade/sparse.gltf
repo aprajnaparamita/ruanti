@@ -1,0 +1,77 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 60,
+   "byteStride": 20
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 60,
+   "byteLength": 2
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 64,
+   "byteLength": 12
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "type": "VEC3",
+   "count": 3,
+   "sparse": {
+    "count": 1,
+    "indices": {
+     "bufferView": 1,
+     "componentType": 5123
+    },
+    "values": {
+     "bufferView": 2
+    }
+   }
+  },
+  {
+   "bufferView": 0,
+   "byteOffset": 12,
+   "componentType": 5126,
+   "type": "VEC2",
+   "count": 3
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "count": 3
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "TEXCOORD_0": 1,
+      "NORMAL": 2
+     }
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 76,
+   "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAAAAAAAAgD4AAAAAAAAAQAAAAAAAAAA/AACAPgAAQEAAAABAAAAAAAAAgD8AAIA+AgAAAAAA4EAAAABBAAAQQQ=="
+  }
+ ]
+}

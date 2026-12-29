@@ -1,0 +1,50 @@
+# Installed by deploy/setup.sh, which puts in the domain. For Debian's Caddy 2.6 and later ones.
+DOMAIN {
+	# Browsers then never try http:// again for a day. Make it longer when all has been well for
+	# some weeks: there is no quick way back, and it holds for the owner's site too.
+	header Strict-Transport-Security "max-age=86400"
+
+	handle /ruanti/* {
+		@gateway path /ruanti/ /ruanti/connect /ruanti/media /ruanti/list /ruanti/servers.json /ruanti/healthz
+		handle @gateway {
+			reverse_proxy 127.0.0.1:8080
+		}
+		# The files of the page, from the version that tools/deploy.sh has switched to. `route` keeps
+		# the order: everything below has to see the path without the prefix.
+		route {
+			uri strip_prefix /ruanti
+			root * /opt/ruanti/current/page
+			# The gateway has the same policy for the page itself; a test compares them.
+			header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+			header X-Content-Type-Options nosniff
+			header Referrer-Policy no-referrer
+			# The path of these changes with their content.
+			@hashed {
+				path /assets/*
+				file
+			}
+			@others not {
+				path /assets/*
+				file
+			}
+			header @hashed Cache-Control "public, max-age=31536000, immutable"
+			header @others Cache-Control no-cache
+			file_server {
+				precompressed br gzip
+				hide .*
+			}
+		}
+	}
+
+	# The owner's own site, if its folder has the file. Everything else goes to the gateway, which
+	# answers /play and the like, and leads / to the first game if there is no site.
+	root * /opt/ruanti/site
+	@site file {path} {path}/index.html
+	handle @site {
+		encode zstd gzip
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8080
+	}
+}

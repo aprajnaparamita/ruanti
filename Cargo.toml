@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-2.1-or-later"
+
+[workspace.dependencies]
+ruanti-types = { path = "crates/ruanti-types" }
+ruanti-net = { path = "crates/ruanti-net" }
+ruanti-proto = { path = "crates/ruanti-proto" }
+ruanti-sim = { path = "crates/ruanti-sim" }
+ruanti-tex = { path = "crates/ruanti-tex" }
+ruanti-model = { path = "crates/ruanti-model" }
+ruanti-mesh = { path = "crates/ruanti-mesh" }
+ruanti-gui = { path = "crates/ruanti-gui" }
+ruanti-fx = { path = "crates/ruanti-fx" }
+ruanti-game = { path = "crates/ruanti-game" }
+# Must stay the same glam that bevy 0.20 uses.
+glam = "0.33.2"
+thiserror = "2"
+log = "0.4"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Browser build. Players download this before they play, so size matters.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Hot loops of the workers; the size cost is small.
+[profile.wasm-release.package.ruanti-mesh]
+opt-level = 3
+[profile.wasm-release.package.ruanti-worker]
+opt-level = 3
+[profile.wasm-release.package.ruanti-fx]
+opt-level = 3
+[profile.wasm-release.package.ruanti-sim]
+opt-level = 3

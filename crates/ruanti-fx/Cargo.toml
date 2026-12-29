@@ -1,0 +1,18 @@
+[package]
+name = "ruanti-fx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+ruanti-sim.workspace = true
+ruanti-mesh.workspace = true
+ruanti-tex.workspace = true
+glam.workspace = true
+log.workspace = true
+bytemuck = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+ruanti-proto.workspace = true
+miniz_oxide = "0.9.1"

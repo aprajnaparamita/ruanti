@@ -1,0 +1,142 @@
+[package]
+name = "ruanti-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["app"]
+# The Bevy application. Without it only the plain logic builds, which is what the tests need:
+# `cargo test -p ruanti-client --no-default-features --features logic`.
+app = ["dep:bevy", "dep:wasm-bindgen-futures", "dep:ruanti-audio", "logic"]
+# Everything that does not need Bevy. The parts can be built one at a time.
+logic = ["visibility", "draw2d", "workers", "netlink", "recording", "fonts", "textures", "game"]
+visibility = ["dep:ruanti-mesh"]
+draw2d = []
+# Meshing in Web Workers, and on the spot.
+workers = ["ruanti-worker/mesher", "dep:ruanti-mesh"]
+# The page's end of the connection that a Web Worker holds.
+netlink = ["ruanti-worker/net"]
+# Texture strings to layers of array textures.
+textures = ["dep:ruanti-tex", "dep:ruanti-mesh"]
+recording = ["dep:ruanti-proto", "dep:ruanti-mesh", "dep:ruanti-tex", "dep:ruanti-model"]
+fonts = ["draw2d", "dep:ruanti-gui"]
+# Everything of the game that is not the map: sky, objects, the hand, particles, previews.
+game = [
+    "visibility",
+    "workers",
+    "textures",
+    "fonts",
+    "dep:ruanti-game",
+    "dep:ruanti-sim",
+    "dep:ruanti-fx",
+    "dep:ruanti-model",
+    "dep:ruanti-proto",
+]
+# Extra exports for testing the worker plumbing in a browser without the game.
+selftest = []
+
+[[example]]
+# Makes the data file of the page's Mineclonia demo from recorded packets.
+name = "demo_bundle"
+required-features = ["recording"]
+
+[dependencies]
+ruanti-types.workspace = true
+ruanti-mesh = { workspace = true, optional = true }
+ruanti-tex = { workspace = true, optional = true }
+ruanti-proto = { workspace = true, optional = true }
+ruanti-model = { workspace = true, optional = true }
+ruanti-gui = { workspace = true, optional = true }
+ruanti-game = { workspace = true, optional = true }
+ruanti-sim = { workspace = true, optional = true }
+ruanti-fx = { workspace = true, optional = true }
+ruanti-audio = { path = "../ruanti-audio", optional = true }
+ruanti-worker = { path = "../ruanti-worker" }
+glam = { workspace = true, features = ["bytemuck"] }
+log.workspace = true
+thiserror.workspace = true
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[dependencies.bevy]
+version = "0.20.1"
+optional = true
+default-features = false
+features = [
+    "std",
+    "async_executor",
+    "bevy_asset",
+    "bevy_log",
+    "bevy_window",
+    "bevy_winit",
+    "bevy_render",
+    "keyboard",
+    "mouse",
+    "touch",
+    "webgl2",
+]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# Must match the wasm-bindgen CLI on the build machine.
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "Location",
+    "console",
+    "Performance",
+    "Worker",
+    "WorkerOptions",
+    "WorkerType",
+    "MessageEvent",
+    "ErrorEvent",
+    "Event",
+    "EventTarget",
+    "Navigator",
+    "Clipboard",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "Element",
+    "Response",
+    "Request",
+    "RequestInit",
+    "Headers",
+    "AbortController",
+    "AbortSignal",
+    "AddEventListenerOptions",
+    "ClipboardEvent",
+    "CompositionEvent",
+    "CssStyleDeclaration",
+    "DataTransfer",
+    "FocusEvent",
+    "HtmlInputElement",
+    "InputEvent",
+    "KeyboardEvent",
+    "KeyboardEventInit",
+    "Node",
+    "MouseEvent",
+    "ReadableStream",
+    "ReadableStreamDefaultReader",
+    "Url",
+    "DomException",
+    "IdbDatabase",
+    "IdbFactory",
+    "IdbObjectStore",
+    "IdbOpenDbRequest",
+    "IdbRequest",
+    "IdbTransaction",
+    "IdbTransactionMode",
+    "IdbVersionChangeEvent",
+    "Storage",
+] }
+# Only the application waits for files of the page.
+wasm-bindgen-futures = { version = "0.4", optional = true }
+
+[dev-dependencies]
+# The shaders are translated in a test the way the browser build does it, without a browser.
+wesl = { version = "0.6.0", features = ["naga-ext"] }
+naga = { version = "30", features = ["wgsl-in", "glsl-out"] }

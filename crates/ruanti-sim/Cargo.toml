@@ -1,0 +1,11 @@
+[package]
+name = "ruanti-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+glam.workspace = true
+serde_json = "1"
+log.workspace = true

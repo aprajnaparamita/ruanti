@@ -1,0 +1,141 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0b0d10;
+  color: #d8dde3;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+#ruanti {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Nearest-neighbour upscaling when the drawing buffer is smaller than the element. */
+  image-rendering: pixelated;
+}
+
+#boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  background: #0b0d10;
+  transition: opacity 0.25s;
+}
+
+#boot.done {
+  opacity: 0;
+  pointer-events: none;
+  /* Or "select all" and "copy" in the game would take these texts. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#boot [hidden] {
+  display: none;
+}
+
+#boot-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+}
+
+#join, #join-address {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(300px, 86vw);
+}
+
+#join label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #9aa4af;
+  font-size: 13px;
+}
+
+#join input {
+  padding: 9px 10px;
+  border: 1px solid #2c333c;
+  border-radius: 6px;
+  background: #151a20;
+  color: #e6eaee;
+  /* 16px keeps phones from zooming in on the field. */
+  font: inherit;
+  font-size: 16px;
+}
+
+#join input:focus {
+  outline: 2px solid #6cb6ff;
+  outline-offset: -1px;
+}
+
+#boot button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #2f81f7;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#boot button:hover {
+  background: #4c93f8;
+}
+
+#boot-bar {
+  width: min(320px, 70vw);
+  height: 6px;
+  background: #1c2128;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#boot-fill {
+  width: 0;
+  height: 100%;
+  background: #6cb6ff;
+  transition: width 0.1s;
+}
+
+/* Nothing says how far along we are: a stripe goes back and forth. */
+#boot-bar.busy #boot-fill {
+  width: 30%;
+  animation: busy 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes busy {
+  from { margin-left: 0; }
+  to { margin-left: 70%; }
+}
+
+#boot-text {
+  max-width: min(640px, 90vw);
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#boot.failed #boot-text {
+  color: #ffb1ab;
+}

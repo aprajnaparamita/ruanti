@@ -1,0 +1,18 @@
+[package]
+name = "ruanti-tex"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ruanti-types.workspace = true
+glam.workspace = true
+thiserror.workspace = true
+log.workspace = true
+png = "0.18"
+zune-jpeg = "0.5"
+zune-core = "0.5"
+sha1_smol = "1"
+
+[dev-dependencies]
+png = "0.18"

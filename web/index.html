@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ruanti</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/page.css">
+</head>
+<body>
+<div id="stage"><canvas id="ruanti" tabindex="0"></canvas></div>
+<div id="boot">
+  <h1 id="boot-title"></h1>
+  <form id="join" hidden>
+    <div id="join-address" hidden>
+      <label>Server <input id="join-host" name="host" autocapitalize="none" spellcheck="false" placeholder="game.example.org"></label>
+      <label>Port <input id="join-port" name="port" inputmode="numeric" value="30000"></label>
+    </div>
+    <label>Name <input id="join-name" name="username" autocomplete="username" maxlength="20" pattern="[A-Za-z0-9_\-]+" title="Letters, digits, - and _" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password <input id="join-password" name="password" type="password" autocomplete="current-password"></label>
+    <button id="join-play" type="submit">Play</button>
+  </form>
+  <div id="boot-bar" hidden><div id="boot-fill"></div></div>
+  <div id="boot-text" role="status"></div>
+  <button id="boot-leave" type="button" hidden>Leave</button>
+  <button id="boot-retry" type="button" hidden>Try again</button>
+</div>
+<script type="module" src="./js/boot.js"></script>
+</body>
+</html>

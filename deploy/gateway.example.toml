@@ -1,0 +1,55 @@
+# Settings of ruanti-gateway. Restart the service after a change.
+
+# Only the reverse proxy on this machine talks to the gateway.
+listen = "127.0.0.1:8080"
+
+# The page's address in the browser. Pages from anywhere else are refused.
+origins = ["https://example.org"]
+
+# Whose X-Forwarded-For header is believed. Anybody else could write any address into it.
+trusted_proxies = ["127.0.0.1"]
+
+# Open game connections in all, and from one player's address.
+max_connections = 64
+max_per_player = 4
+
+# Traffic of all game connections together, in Mbit/s. Above that, datagrams are dropped,
+# which makes the game servers send more slowly. The first 0.5 Mbit/s of each connection do not
+# count, so that one player who loads a lot cannot stop the others from playing.
+max_mbit = 100
+
+# While a player is joining, tell the game server that its packets have arrived as soon as they
+# are on their way to the page. Without this, the first join takes hundreds of round trips.
+fast_join = true
+
+# With true, the page can join every public Luanti server, not only those below.
+# Then this machine sends datagrams to wherever a visitor wants.
+any_server = false
+# Like `media` below, for servers that are not in this file.
+# media = ["https://media.example.net/"]
+
+# Each server has its page at /<slug>. The first one is also where / leads.
+
+[[server]]
+slug = "play"
+title = "My server"
+# The public address, as players of the native client type it.
+address = "game.example.org"
+port = 30000
+# Where the gateway connects to, if not there. Use it for a server on this machine: this is
+# the only way for the gateway to reach a local address. With 127.0.0.1 (not ::1), the game
+# server sees a different 127.x.x.x address for each web visitor, so that it can ban one of them.
+connect = "127.0.0.1:30000"
+# Web players at the same time. A server without `connect` sees them all under one address.
+# The default is 30 with `connect` and 10 without.
+max_players = 30
+# The media servers that this server announces (`remote_media` in its settings), exactly as it
+# writes them. The gateway gets files for its players from there and from nowhere else. Players of
+# a server without this get the files from the game server, which works too, but more slowly.
+# media = ["https://media.example.org/"]
+
+[[server]]
+slug = "another"
+title = "Another server"
+address = "luanti.example.net"
+port = 30001
